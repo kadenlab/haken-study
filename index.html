@@ -67,15 +67,16 @@
         border-bottom: 1px solid var(--border);
         padding-top: env(safe-area-inset-top);
       }
-      nav.main-nav { display: flex; gap: 0.25rem; padding: 0.5rem 0.75rem; max-width: 42rem; margin: 0 auto; }
+      nav.main-nav { display: flex; flex-wrap: wrap; gap: 0.25rem; padding: 0.5rem 0.75rem; max-width: 42rem; margin: 0 auto; }
       .nav-btn {
-        flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px;
+        flex: 1 1 21%; display: flex; flex-direction: column; align-items: center; gap: 2px; white-space: nowrap;
         border-radius: 0.75rem; padding: 0.45rem 0.25rem;
         font-size: 11px; font-weight: 700; color: var(--dim);
         min-height: 3rem;
       }
       .nav-btn.active { background: var(--accent-soft); color: var(--accent); }
       .nav-btn svg { width: 20px; height: 20px; }
+      @media (min-width: 640px) { .nav-btn { flex: 1 1 0; } }
 
       main { padding: 1rem 0 2.5rem; }
 
@@ -176,6 +177,21 @@
       .check-row.checked .check-box { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
       .check-row.checked .check-label { color: var(--dim); text-decoration: line-through; }
 
+      /* Tools */
+      .field-label { display: block; font-size: 0.875rem; font-weight: 700; margin-bottom: 0.25rem; }
+      .input {
+        width: 100%; padding: 0.75rem; border-radius: 0.75rem; border: 1px solid var(--border);
+        background: var(--surface); color: var(--text); font: inherit; font-size: 1rem; min-height: 3rem;
+      }
+      .result-box { border-radius: 1rem; padding: 1rem; background: var(--accent-soft); }
+      .guide-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+      .guide-card {
+        display: flex; flex-direction: column; align-items: flex-start; gap: 0.25rem; text-align: left;
+        background: var(--surface); border-radius: 1rem; padding: 1rem; min-height: 5.5rem;
+      }
+      .guide-card svg { width: 24px; height: 24px; }
+      .case-label { font-size: 0.75rem; font-weight: 700; }
+
       .icon { width: 1.15em; height: 1.15em; flex-shrink: 0; vertical-align: -0.2em; }
       svg { width: 20px; height: 20px; }
       .stack > * + * { margin-top: 1.25rem; }
@@ -214,7 +230,11 @@
         shuffle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18h4l10-12h4"/><path d="m17 3 3 3-3 3"/><path d="M2 6h4l2.5 3"/><path d="M13.5 15 16 18h4"/><path d="m17 15 3 3-3 3"/></svg>',
         redo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>',
         clip: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>',
-        ext: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>'
+        ext: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>',
+        calc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>',
+        briefcase: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>',
+        message: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>',
+        target: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>'
       };
       function icon(name, cls) {
         return '<span class="icon ' + (cls || "") + '" style="display:inline-flex">' + ICONS[name] + "</span>";
@@ -602,13 +622,113 @@
         { id: "c17", label: "マージン率の計算式と自社の公開情報を確認した", hint: "（料金−賃金）÷料金×100。公開ページの場所も把握" },
         { id: "c18", label: "苦情が出たときの連絡フロー（責任者同士の連携）を確認した", hint: "派遣元責任者⇔派遣先責任者。処理結果は本人へ通知し台帳に記録" }
       ];
+
+      var SCENARIOS = [
+        {
+          id: "s1", title: "「あのスタッフ、うちで直接雇いたい」",
+          scene: "派遣開始から1年ほどたったスタッフについて、ショップの店長から「仕事ぶりがいいので、うちの社員として直接雇いたい」と相談された。",
+          ng: "「分かりました、来月から直接雇用で」と即答して手続きを飛ばす。逆に「契約違反です」とだけ言って突っぱねるのもNG。",
+          ok: "まず歓迎の意を伝え、派遣元の雇用安定措置の手続きとして進めることを説明する。現在の契約内容（直接雇用に関する定めや紹介手数料の条件）を確認し、時期と条件を派遣元の責任者と調整して、正式な手続きで提案する。",
+          basis: "雇用安定措置（派遣先への直接雇用の依頼／第7章）・紹介予定派遣と紹介手数料（第11章）"
+        },
+        {
+          id: "s2", title: "「派遣の前に、面接と履歴書を見せて」",
+          scene: "新規のショップから「どんな人が来るか不安なので、事前に面接させてほしい。履歴書も見たい」と言われた。",
+          ng: "「特別に」と面接の場を設定したり、履歴書のコピーを渡したりする。",
+          ok: "面接や履歴書で人を選ぶ行為は法律で禁止されていることを丁寧に説明し、代わりに「接客経験○年以上」「土日勤務可」などスキル・経験の条件で候補を探す提案をする。働きぶりを見てから採用を決めたい場合は、面接が認められる紹介予定派遣を案内する。",
+          basis: "特定行為の禁止（第3章）・紹介予定派遣は例外（第11章）"
+        },
+        {
+          id: "s3", title: "「ついでに清掃と配送もやって」",
+          scene: "契約は「受付・販売業務」のはずが、現場から「人手が足りないから、閉店後の清掃と近隣への配送もスタッフにお願いしたい」と言われた。",
+          ng: "現場の頼みをその場で了承し、スタッフに契約と違う業務をさせる。",
+          ok: "業務内容は労働者派遣契約で定めた範囲が原則であることを伝え、必要なら業務内容を追加する契約変更（料金の見直し含む）の手続きを提案する。スタッフへの就業条件の明示とも内容を一致させる必要があることも添える。",
+          basis: "労働者派遣契約の業務内容・就業条件の明示（第5章）"
+        },
+        {
+          id: "s4", title: "「料金を1割下げてくれない？」",
+          scene: "契約更新の場で、本部担当者から「コスト削減で、派遣料金を1割下げてほしい。他社はもっと安い」と言われた。",
+          ng: "その場で値下げを約束する。スタッフの賃金だけを下げる前提で話を進めるのもNG。",
+          ok: "公表しているマージン率と料金の内訳（賃金、社会保険料の会社負担、有給・教育訓練の費用）を示して説明する。賃金は待遇の決定方式に基づいて決まるため安易には下げられないことも伝え、人数・期間・業務範囲の見直しなど、条件面での調整案を出す。",
+          basis: "マージン率の公開（第14章）・待遇の決定方式（第6章）"
+        },
+        {
+          id: "s5", title: "「スタッフの時給はいくら？ 他社はもっと払ってるらしい」",
+          scene: "派遣先の責任者から「スタッフ本人の時給を教えてほしい。他社のスタッフはもっと高いと聞いた」と言われた。",
+          ng: "個別のスタッフの賃金額をそのまま伝える。他社の賃金水準について、根拠なくコメントするのもNG。",
+          ok: "個別の賃金はスタッフ本人との雇用契約の内容であり、派遣先へ開示するものではないことを伝える。その代わり、公開しているマージン率や、派遣料金・賃金の平均額を使って自社の水準を説明する。",
+          basis: "マージン率・料金と賃金の平均額の公開（第14章）・就業条件の明示はスタッフ本人へのもの（第5章）"
+        },
+        {
+          id: "s6", title: "「抵触日が近いらしいけど、どうすれば？」",
+          scene: "派遣先から「事業所の抵触日まで半年を切った。今のスタッフに続けてほしいが、どうしたらいいか」と相談された。",
+          ng: "「何とかなるでしょう」と先送りする。抵触日を過ぎても受け入れを続ける前提で話すのもNG（みなし制度のリスク）。",
+          ok: "まず事業所単位か個人単位かを確認する。事業所単位なら意見聴取による延長の手続きと期限（抵触日の1か月前まで）を案内し、個人単位のスタッフについては課の異動・直接雇用・無期転換の選択肢を、期限から逆算したスケジュールで提案する。",
+          basis: "3年ルールと意見聴取（第4章・第9章）・雇用安定措置（第7章）・みなし制度（第12章）"
+        },
+        {
+          id: "s7", title: "「先月辞めた元社員を、派遣で戻して」",
+          scene: "人手不足のショップから「先月退職した元社員が、派遣なら戻ってもいいと言っている。来月から派遣でお願いしたい」と言われた。",
+          ng: "本人の希望もあることだし、とそのまま手配を進める。",
+          ok: "離職後1年以内は元の職場へ派遣できない決まりを説明し（定年退職者は対象外）、別のスタッフの提案や、1年が経過した後の再検討など代替案を出す。",
+          basis: "離職後1年以内の派遣禁止（第10章）"
+        }
+      ];
+
+      var FAQS = [
+        {
+          id: "f1", q: "なぜ派遣スタッフを直接面接できないのですか？",
+          a: "派遣は「仕事の内容に対して人を派遣する」仕組みで、派遣先が事前に面接や履歴書で人を選ぶ行為（特定行為）は法律で禁止されています。代わりに、必要なスキルや経験を条件としてお伝えいただければ、条件に合うスタッフをご紹介します。働きぶりを見てから採用したい場合は、面接が認められる「紹介予定派遣」という仕組みもあります。",
+          point: "「できない」で終わらせず、条件提示と紹介予定派遣の2つの代替案を出す。"
+        },
+        {
+          id: "f2", q: "派遣料金には何が含まれているのですか？",
+          a: "スタッフの賃金に加えて、社会保険料の会社負担分、有給休暇の費用、教育訓練や募集・管理にかかる費用などが含まれています。料金のうち派遣会社の収入になる割合（マージン率）は、公開情報でご確認いただけます。",
+          point: "マージン率の計算式と、自社の公開ページの場所を案内できるようにしておく。"
+        },
+        {
+          id: "f3", q: "気に入ったスタッフを直接雇用したい場合はどうなりますか？",
+          a: "まずは当社にご相談ください。派遣期間の終了後に直接雇用へ移行する進め方（雇用安定措置）や、最初から直接雇用を前提とする紹介予定派遣があります。契約内容によっては紹介手数料が発生する場合があるため、条件を確認のうえ、正式な手続きで進めます。",
+          point: "勝手な引き抜きではなく正式な手続きに乗せることが、双方のトラブル防止になる。"
+        },
+        {
+          id: "f4", q: "3年たったらスタッフはどうなるのですか？",
+          a: "派遣の受け入れには「事業所単位」と「個人単位」の2つの3年制限があります。事業所単位は所定の意見聴取の手続きで延長が可能ですが、個人単位は延長できません。同じスタッフに続けてほしい場合は、部署（課）の異動、直接雇用、当社での無期雇用への転換といった出口を、期限が来る前に一緒に検討します。",
+          point: "抵触日を早めに共有し、期限から逆算したスケジュールで提案する。"
+        },
+        {
+          id: "f5", q: "途中で契約を終えたい場合はどうすればいいですか？",
+          a: "まずは理由と希望時期をお聞かせください。派遣先のご都合で契約を途中で終える場合、スタッフの雇用を守るため、新しい就業機会の確保や休業中の費用負担など、派遣先にもご協力をお願いする決まりがあります。影響を最小限にする進め方をご提案します。",
+          point: "「すぐ終えられます」と即答しない。スタッフ側の雇用安定への配慮とセットで説明する。"
+        },
+        {
+          id: "f6", q: "スタッフが合わない場合は交代してもらえますか？",
+          a: "まずは、どの点が合わないのかを具体的に教えてください。業務内容や指導方法とのミスマッチであれば、現場での調整で改善することも多くあります。やむを得ず交代となる場合も、スタッフの雇用は当社にありますので、契約の手続きに沿って進めます。",
+          point: "一方的な「クビ」はできない。事実確認と改善の機会を挟むのが実務の進め方。"
+        },
+        {
+          id: "f7", q: "残業や休日出勤はお願いできますか？",
+          a: "労働者派遣契約で定めた就業条件の範囲内であり、36協定の上限など労働基準法のルールを守る形であれば可能です。勤務時間の管理は派遣先の責任となります。条件を超える働き方が見込まれる場合は、先に契約内容の見直しをご相談ください。",
+          point: "時間管理は派遣先、賃金の支払いは派遣元という責任分担も添える。"
+        },
+        {
+          id: "f8", q: "スタッフの時給（賃金）はいくらですか？",
+          a: "個別のスタッフの賃金は、本人との雇用契約の内容のため、派遣先へお伝えするものではありません。代わりに、当社が公開しているマージン率や、派遣料金・賃金の平均額で水準をご説明できます。待遇は、法律で定められた方式（労使協定方式など）に基づいて決めています。",
+          point: "開示できるのは公開情報（マージン率・平均額）。個別の金額は出さない。"
+        },
+        {
+          id: "f9", q: "派遣中に事故やトラブルが起きたら、誰が責任を持つのですか？",
+          a: "現場での安全衛生や勤務時間の管理は派遣先、雇用契約や労災保険の手続きは当社（派遣元）が担います。万一の際は、派遣元責任者と派遣先責任者が連携して対応し、経過を台帳に記録します。まずは当社の担当窓口へご連絡ください。",
+          point: "責任分担（第7章）と、苦情・事故対応の流れ（第15章）をセットで伝える。"
+        }
+      ];
     </script>
 
     <script>
       "use strict";
       /* ============ 状態（開いている間だけ保持。保存はしない） ============ */
       var state = {
-        tab: "home",            // home | cards | quiz | checklist
+        tab: "home",            // home | cards | quiz | tools | scenarios | faq | checklist
         lessonId: null,
         completedLessons: {},   // lessonId -> true
         knownCards: {},         // cardId -> true
@@ -620,11 +740,22 @@
         cardPos: 0,
         cardFlipped: false,
         cardOnlyUnknown: false,
-        // quiz
+        // quiz（通常／模擬テスト／間違い復習の3モード）
         quizPhase: "intro",     // intro | playing | done
+        quizMode: "normal",     // normal | exam | review
+        quizSet: [],            // QUIZ のインデックス配列
         quizIdx: 0,
         quizPicked: null,
-        quizAnswers: []
+        quizPicks: [],          // 回答した選択肢のインデックス配列
+        wrongIds: {},           // 間違えた問題の id -> true（開いている間だけ保持）
+        // 計算ツール
+        calcStart: "",
+        calcResult: null,       // {last, tekishoku}
+        calcError: "",
+        marginFee: "",
+        marginWage: "",
+        marginResult: null,     // {rate, diff, wagePct}
+        marginError: ""
       };
 
       var app = document.getElementById("app");
@@ -632,9 +763,12 @@
 
       var TABS = [
         { id: "home", label: "ホーム", icon: "home" },
-        { id: "cards", label: "用語カード", icon: "layers" },
+        { id: "cards", label: "カード", icon: "layers" },
         { id: "quiz", label: "クイズ", icon: "help" },
-        { id: "checklist", label: "商談前チェック", icon: "list" }
+        { id: "tools", label: "計算", icon: "calc" },
+        { id: "scenarios", label: "シナリオ", icon: "briefcase" },
+        { id: "faq", label: "FAQ", icon: "message" },
+        { id: "checklist", label: "チェック", icon: "list" }
       ];
 
       /* 章・タブが変わったら、描画後に必ずページ最上部へ戻る */
@@ -660,6 +794,12 @@
           app.innerHTML = cardsHTML();
         } else if (state.tab === "quiz") {
           app.innerHTML = quizHTML();
+        } else if (state.tab === "tools") {
+          app.innerHTML = toolsHTML();
+        } else if (state.tab === "scenarios") {
+          app.innerHTML = scenariosHTML();
+        } else if (state.tab === "faq") {
+          app.innerHTML = faqHTML();
         } else {
           app.innerHTML = checklistHTML();
         }
@@ -900,6 +1040,20 @@
         html += '<h3 class="font-display" style="margin:1.75rem 0 0.25rem;font-size:1.125rem;font-weight:700">実務編（第9〜15章）</h3>';
         html += '<p style="font-size:0.875rem;margin-bottom:0.75rem" class="muted">例外・許可制・待遇の実務・トラブル対応まで。現場で判断できる力を付ける編。 ' + advDone + " / " + advLessons.length + " 章完了</p>";
         html += lessonListHTML(advLessons);
+
+        html += '<h3 class="font-display" style="margin:1.75rem 0 0.25rem;font-size:1.125rem;font-weight:700">実務で使う道具</h3>';
+        html += '<p style="font-size:0.875rem;margin-bottom:0.75rem" class="muted">学んだルールを、現場でそのまま使うための4つの道具です。</p>';
+        html += '<div class="guide-grid">';
+        html += '<button type="button" class="guide-card" data-action="tab" data-tab="tools"><span style="color:var(--accent)">' + ICONS.calc + '</span>' +
+          '<span style="font-weight:700">計算ツール</span><span style="font-size:0.875rem;line-height:1.6" class="muted">抵触日とマージン率をその場で計算</span></button>';
+        html += '<button type="button" class="guide-card" data-action="tab" data-tab="quiz"><span style="color:var(--accent)">' + ICONS.target + '</span>' +
+          '<span style="font-weight:700">模擬テスト・間違い復習</span><span style="font-size:0.875rem;line-height:1.6" class="muted">ランダム10問と、間違えた問題だけの復習</span></button>';
+        html += '<button type="button" class="guide-card" data-action="tab" data-tab="scenarios"><span style="color:var(--accent)">' + ICONS.briefcase + '</span>' +
+          '<span style="font-weight:700">営業シナリオ集</span><span style="font-size:0.875rem;line-height:1.6" class="muted">現場の場面別にNG対応／OK対応を確認</span></button>';
+        html += '<button type="button" class="guide-card" data-action="tab" data-tab="faq"><span style="color:var(--accent)">' + ICONS.message + '</span>' +
+          '<span style="font-weight:700">派遣先向けFAQ</span><span style="font-size:0.875rem;line-height:1.6" class="muted">よく聞かれる質問への模範的な答え方</span></button>';
+        html += "</div>";
+
         html += '<p style="margin-top:1.5rem;text-align:center;font-size:0.875rem" class="muted">内容は厚生労働省の派遣制度資料をもとに、初心者向けに言い換えたものです。' +
           '<a href="' + MHLW_URL + '" target="_blank" rel="noreferrer" style="font-weight:700;margin-left:0.25rem">厚労省の資料を見る ' + icon("ext") + "</a></p>";
         return html;
@@ -955,21 +1109,76 @@
       }
 
       /* ============ クイズ ============ */
-      function quizScore() { return state.quizAnswers.filter(Boolean).length; }
+      function wrongCount() { return Object.keys(state.wrongIds).length; }
+      function quizScore() {
+        var s = 0;
+        state.quizSet.forEach(function (qi, i) { if (state.quizPicks[i] === QUIZ[qi].answer) s++; });
+        return s;
+      }
+      function shuffledIdxs(n) {
+        var arr = QUIZ.map(function (_, i) { return i; });
+        for (var i = arr.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+        }
+        return typeof n === "number" ? arr.slice(0, n) : arr;
+      }
+      function startQuiz(mode, set) {
+        state.quizMode = mode;
+        state.quizSet = set;
+        state.quizIdx = 0;
+        state.quizPicked = null;
+        state.quizPicks = [];
+        state.quizPhase = "playing";
+        render(); scrollToTop();
+      }
+      function finishQuiz() {
+        state.quizPhase = "done";
+        var score = quizScore();
+        var now = new Date();
+        var dateStr = (now.getMonth() + 1) + "月" + now.getDate() + "日";
+        if (state.quizMode === "exam") {
+          state.quizSet.forEach(function (qi, i) {
+            if (state.quizPicks[i] !== QUIZ[qi].answer) state.wrongIds[QUIZ[qi].id] = true;
+          });
+          state.attempts = [{ date: dateStr, score: score, total: state.quizSet.length, kind: "exam" }].concat(state.attempts);
+        } else if (state.quizMode === "normal") {
+          if (state.bestScore === null || score > state.bestScore) state.bestScore = score;
+          state.attempts = [{ date: dateStr, score: score, total: state.quizSet.length, kind: "normal" }].concat(state.attempts);
+        }
+        render(); scrollToTop();
+      }
       function quizHTML() {
         if (state.quizPhase === "intro") {
-          var html = '<div class="card" style="text-align:center">';
-          html += '<span style="color:var(--accent);display:inline-block;width:40px;height:40px">' + ICONS.help + "</span>";
+          var html = '<div class="card">';
+          html += '<div style="text-align:center"><span style="color:var(--accent);display:inline-block;width:40px;height:40px">' + ICONS.help + "</span>";
           html += '<h2 class="font-display" style="margin-top:0.75rem;font-size:1.25rem;font-weight:900">4択クイズ 全' + QUIZ.length + "問</h2>";
           html += '<p style="margin-top:0.5rem;line-height:1.75" class="muted">1問ごとに解説が出ます。最高点はホームに表示されます（このページを開いている間の記録です）。</p>';
           if (state.bestScore !== null) {
             html += '<p class="pill" style="margin-top:0.75rem;background:var(--amber-soft);color:var(--amber)">' + icon("trophy") + " これまでの最高：" + state.bestScore + " / " + QUIZ.length + " 問</p>";
           }
-          html += '<button type="button" class="btn-primary" data-action="quiz-start" style="margin-top:1.25rem">クイズをはじめる</button>';
+          html += '<button type="button" class="btn-primary" data-action="quiz-start" style="margin-top:1.25rem">クイズをはじめる</button></div>';
+
+          html += '<div style="margin-top:1.5rem;border-top:1px solid var(--border);padding-top:1.25rem">';
+          html += '<h3 class="font-display" style="display:flex;align-items:center;gap:0.5rem;font-size:1rem;font-weight:700"><span style="color:var(--accent)">' + ICONS.target + '</span> 模擬テスト（ランダム10問）</h3>';
+          html += '<p style="margin-top:0.25rem;font-size:0.875rem;line-height:1.75" class="muted">全' + QUIZ.length + '問からランダムで10問を出題します。制限時間はありません。回答中は正誤を表示せず、最後にスコアと全問の解説を表示します。</p>';
+          html += '<button type="button" class="btn-ghost font-display" data-action="exam-start" style="width:100%;margin-top:0.75rem;min-height:3rem;font-size:1rem;background:var(--accent-soft);color:var(--accent)">' + icon("target") + " 模擬テストをはじめる</button></div>";
+
+          var wc = wrongCount();
+          html += '<div style="margin-top:1.5rem;border-top:1px solid var(--border);padding-top:1.25rem">';
+          html += '<h3 class="font-display" style="display:flex;align-items:center;gap:0.5rem;font-size:1rem;font-weight:700"><span style="color:var(--amber)">' + ICONS.redo + '</span> 間違い復習</h3>';
+          if (wc > 0) {
+            html += '<p style="margin-top:0.25rem;font-size:0.875rem;line-height:1.75" class="muted">通常クイズと模擬テストで間違えた問題が ' + wc + ' 問たまっています。正解するとリストから外れます。間違えた問題の保持は、このページを開いている間に限ります。</p>';
+            html += '<button type="button" class="btn-ghost font-display" data-action="review-start" style="width:100%;margin-top:0.75rem;min-height:3rem;font-size:1rem;background:var(--amber-soft);color:var(--amber)">' + icon("redo") + " 間違えた問題だけ復習する（" + wc + "問）</button>";
+          } else {
+            html += '<p style="margin-top:0.25rem;font-size:0.875rem;line-height:1.75" class="muted">まだ間違えた問題はありません。通常クイズや模擬テストで間違えると、ここに集まって復習できるようになります（保持はこのページを開いている間に限ります）。</p>';
+          }
+          html += "</div>";
+
           if (state.attempts.length > 0) {
             html += '<div style="margin-top:1.25rem;text-align:left"><h3 style="font-size:0.875rem;font-weight:700" class="muted">これまでの結果</h3><ul class="stack-sm" style="list-style:none;margin:0.5rem 0 0;padding:0;display:flex;flex-direction:column;font-size:0.875rem">';
             state.attempts.slice(0, 5).forEach(function (a) {
-              html += '<li style="display:flex;justify-content:space-between;background:var(--surface-2);border-radius:0.5rem;padding:0.5rem 0.75rem"><span>' + a.date + '</span><strong>' + a.score + " / " + a.total + " 問正解</strong></li>";
+              html += '<li style="display:flex;justify-content:space-between;background:var(--surface-2);border-radius:0.5rem;padding:0.5rem 0.75rem"><span>' + a.date + (a.kind === "exam" ? " ・ 模擬テスト" : "") + '</span><strong>' + a.score + " / " + a.total + " 問正解</strong></li>";
             });
             html += "</ul></div>";
           }
@@ -977,42 +1186,175 @@
           return html;
         }
         if (state.quizPhase === "done") {
+          var total = state.quizSet.length;
           var score = quizScore();
-          var pct = Math.round((score / QUIZ.length) * 100);
+          var pct = total > 0 ? Math.round((score / total) * 100) : 0;
+          var modeLabel = state.quizMode === "exam" ? "模擬テスト" : state.quizMode === "review" ? "間違い復習" : "クイズ";
           var msg = pct === 100 ? "全問正解！商談に出られるレベルです。"
-            : pct >= 70 ? "よくできました。間違えた章を読み返すと完璧です。"
-            : "おつかれさま。レッスンを読み返してから、もう一度挑戦しましょう。";
-          return '<div class="card" style="text-align:center">' +
+            : pct >= 70 ? "よくできました。間違えた問題は「間違い復習」に集まっています。"
+            : "おつかれさま。間違えた問題は「間違い復習」で繰り返し解けます。";
+          var html2 = '<div class="card" style="text-align:center">' +
             '<span style="color:var(--amber);display:inline-block;width:44px;height:44px">' + ICONS.trophy + "</span>" +
-            '<h2 class="font-display" style="margin-top:0.75rem;font-size:1.5rem;font-weight:900">' + score + " / " + QUIZ.length + " 問正解</h2>" +
+            '<p style="margin-top:0.5rem;font-size:0.875rem;font-weight:700" class="muted">' + modeLabel + "の結果</p>" +
+            '<h2 class="font-display" style="margin-top:0.25rem;font-size:1.5rem;font-weight:900">' + score + " / " + total + " 問正解</h2>" +
             '<p style="margin-top:0.5rem;line-height:1.75" class="muted">' + msg + "</p>" +
-            '<button type="button" class="btn-primary" data-action="quiz-start" style="margin-top:1.25rem">' + icon("redo") + " もう一度挑戦</button></div>";
+            '<div style="display:flex;flex-direction:column;gap:0.5rem;margin-top:1.25rem">' +
+            '<button type="button" class="btn-primary" data-action="quiz-intro">' + icon("left") + " クイズのトップへ戻る</button>";
+          if (wrongCount() > 0) {
+            html2 += '<button type="button" class="btn-ghost font-display" data-action="review-start" style="min-height:3rem;font-size:1rem;background:var(--amber-soft);color:var(--amber)">' + icon("redo") + " 間違えた問題を復習する（" + wrongCount() + "問）</button>";
+          }
+          html2 += "</div></div>";
+          if (state.quizMode === "exam") {
+            html2 += '<h3 class="font-display" style="margin:1.5rem 0 0.75rem;font-size:1.125rem;font-weight:700">全問の答え合わせ</h3>';
+            html2 += '<div style="display:flex;flex-direction:column;gap:0.75rem">';
+            state.quizSet.forEach(function (qi, i) {
+              var qq = QUIZ[qi];
+              var pick = state.quizPicks[i];
+              var ok = pick === qq.answer;
+              html2 += '<section class="card-sm">' +
+                '<p style="display:flex;justify-content:space-between;gap:0.5rem;font-size:0.875rem;font-weight:700"><span class="muted">第' + (i + 1) + "問 ・ " + esc(qq.chapter) + "</span>" +
+                (ok ? '<span style="color:var(--accent)">正解</span>' : '<span style="color:var(--danger)">不正解</span>') + "</p>" +
+                '<p class="font-display" style="margin-top:0.5rem;font-weight:700;line-height:1.65">' + esc(qq.question) + "</p>" +
+                '<p style="margin-top:0.5rem;font-size:0.875rem;line-height:1.75">あなたの回答：' + (pick === undefined || pick === null ? "（未回答）" : esc(qq.choices[pick])) + "</p>" +
+                (ok ? "" : '<p style="font-size:0.875rem;line-height:1.75">正解：<strong>' + esc(qq.choices[qq.answer]) + "</strong></p>") +
+                '<p style="margin-top:0.5rem;border-radius:0.75rem;padding:0.75rem;background:var(--surface-2);font-size:0.875rem;line-height:1.75">' + esc(qq.explanation) + "</p></section>";
+            });
+            html2 += "</div>";
+          }
+          return html2;
         }
-        var q = QUIZ[state.quizIdx];
+        var q = QUIZ[state.quizSet[state.quizIdx]];
+        var total = state.quizSet.length;
         var picked = state.quizPicked;
-        var isLast = state.quizIdx === QUIZ.length - 1;
+        var isLast = state.quizIdx === total - 1;
+        var isExam = state.quizMode === "exam";
+        var modeLabel = isExam ? "模擬テスト" : state.quizMode === "review" ? "間違い復習" : "";
         var correct = picked !== null && picked === q.answer;
         var html = '<div style="display:flex;align-items:center;justify-content:space-between;font-size:0.875rem;font-weight:700;margin-bottom:0.75rem" class="muted">' +
-          "<span>" + (state.quizIdx + 1) + " / " + QUIZ.length + " 問目</span><span>" + esc(q.chapter) + "</span></div>";
-        html += '<div class="quiz-bar" aria-hidden="true"><div style="width:' + (((state.quizIdx + 1) / QUIZ.length) * 100) + '%"></div></div>';
+          "<span>" + (modeLabel ? modeLabel + " ・ " : "") + (state.quizIdx + 1) + " / " + total + " 問目</span><span>" + esc(q.chapter) + "</span></div>";
+        html += '<div class="quiz-bar" aria-hidden="true"><div style="width:' + (((state.quizIdx + 1) / total) * 100) + '%"></div></div>';
         html += '<h2 class="font-display" style="margin-top:1rem;font-size:1.25rem;font-weight:700;line-height:1.65">' + esc(q.question) + "</h2>";
         html += '<div class="stack-sm" style="margin-top:1rem;display:flex;flex-direction:column" role="group" aria-label="選択肢">';
         q.choices.forEach(function (choice, ci) {
           var cls = "choice-btn";
           var mark = "";
-          if (picked !== null && ci === q.answer) { cls += " correct"; mark = '<span style="color:var(--accent)">' + ICONS.check + "</span>"; }
-          else if (picked !== null && ci === picked) { cls += " wrong"; mark = '<span style="color:var(--danger)">' + ICONS.x + "</span>"; }
+          var disabled = "";
+          if (isExam) {
+            if (picked !== null && ci === picked) cls += " correct";
+          } else if (picked !== null) {
+            disabled = " disabled";
+            if (ci === q.answer) { cls += " correct"; mark = '<span style="color:var(--accent)">' + ICONS.check + "</span>"; }
+            else if (ci === picked) { cls += " wrong"; mark = '<span style="color:var(--danger)">' + ICONS.x + "</span>"; }
+          }
           html += '<button type="button" class="' + cls + '" data-action="quiz-pick" data-idx="' + ci + '"' +
-            (picked !== null ? " disabled" : "") + ' aria-label="選択肢' + (ci + 1) + "：" + esc(choice) + '">' +
+            disabled + ' aria-label="選択肢' + (ci + 1) + "：" + esc(choice) + '">' +
             '<span style="flex:1">' + esc(choice) + "</span>" + mark + "</button>";
         });
         html += "</div>";
-        if (picked !== null) {
+        if (isExam) {
+          if (picked !== null) {
+            html += '<button type="button" class="btn-primary" data-action="quiz-next" style="margin-top:1rem;min-height:3rem;font-size:1rem">' + (isLast ? "結果を見る" : "次の問題へ") + " " + icon("right") + "</button>";
+          } else {
+            html += '<p style="margin-top:1rem;text-align:center;font-size:0.875rem" class="muted">選択肢を選ぶと次へ進めます（正誤は最後にまとめて表示します）。</p>';
+          }
+        } else if (picked !== null) {
           html += '<div style="margin-top:1rem;border-radius:1rem;padding:1rem;background:' + (correct ? "var(--accent-soft)" : "var(--danger-soft)") + '" role="status">' +
             '<p class="font-display" style="font-weight:700;color:' + (correct ? "var(--accent)" : "var(--danger)") + '">' + (correct ? "正解！" : "残念…") + "</p>" +
             '<p style="margin-top:0.25rem;line-height:1.75">' + esc(q.explanation) + "</p>" +
             '<button type="button" class="btn-primary" data-action="quiz-next" style="margin-top:0.75rem;min-height:3rem;font-size:1rem">' + (isLast ? "結果を見る" : "次の問題へ") + " " + icon("right") + "</button></div>";
         }
+        return html;
+      }
+
+      /* ============ 計算ツール ============ */
+      function fmtDate(d) {
+        var w = "日月火水木金土".charAt(d.getDay());
+        return d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日（" + w + "）";
+      }
+      function toolsHTML() {
+        var html = '<div class="card">';
+        html += '<h2 class="font-display" style="display:flex;align-items:center;gap:0.5rem;font-size:1.125rem;font-weight:700"><span style="color:var(--accent)">' + ICONS.calc + '</span> 計算ツール</h2>';
+        html += '<p style="margin-top:0.25rem;font-size:0.875rem;line-height:1.75" class="muted">営業現場でよく使う2つの計算です。入力した数字は計算のためだけに使い、保存はされません。</p></div>';
+
+        html += '<section class="card" style="margin-top:0.75rem" aria-label="抵触日計算">';
+        html += '<h3 class="font-display" style="font-size:1rem;font-weight:700">抵触日計算（3年の期間制限）</h3>';
+        html += '<p style="margin-top:0.25rem;font-size:0.875rem;line-height:1.75" class="muted">派遣の開始日を入れると、3年の期間制限の最終日と、抵触日（その翌日）を計算します。</p>';
+        html += '<div style="margin-top:0.75rem"><label class="field-label" for="calc-start">派遣開始日</label>' +
+          '<input class="input" type="date" id="calc-start" value="' + esc(state.calcStart) + '"></div>';
+        html += '<button type="button" class="btn-primary" data-action="calc-tekishoku" style="margin-top:0.75rem;min-height:3rem;font-size:1rem">' + icon("calc") + " 抵触日を計算する</button>";
+        if (state.calcError) {
+          html += '<p role="alert" style="margin-top:0.75rem;border-radius:0.75rem;padding:0.75rem;background:var(--danger-soft);color:var(--danger);font-weight:700;font-size:0.875rem">' + esc(state.calcError) + "</p>";
+        }
+        if (state.calcResult) {
+          html += '<div class="result-box" role="status" style="margin-top:0.75rem">' +
+            '<p style="font-size:0.875rem;font-weight:700;color:var(--accent)">期間制限の最終日（この日まで受け入れ可）</p>' +
+            '<p class="font-display" style="font-size:1.375rem;font-weight:900;line-height:1.4">' + esc(state.calcResult.last) + "</p>" +
+            '<p style="margin-top:0.75rem;font-size:0.875rem;font-weight:700;color:var(--danger)">抵触日（この日以降は受け入れNG）</p>' +
+            '<p class="font-display" style="font-size:1.375rem;font-weight:900;line-height:1.4;color:var(--danger)">' + esc(state.calcResult.tekishoku) + "</p></div>";
+        }
+        html += '<ul class="block-list" style="margin-top:0.75rem">' +
+          "<li>" + icon("check") + "<span><strong>事業所単位</strong>：起点は、その事業所が初めて派遣を受け入れた日。人や派遣会社が替わってもカウントは続き、過半数労働組合等の意見聴取の手続きで延長できます。</span></li>" +
+          "<li>" + icon("check") + "<span><strong>個人単位</strong>：起点は、そのスタッフがその課（組織単位）で働き始めた日。延長はできず、課が変われば数え直しになります。2つのうち先に来る方でストップします。</span></li>" +
+          "<li>" + icon("check") + "<span>派遣の空白が3か月を超えると、カウントはリセットされます（クーリング期間）。</span></li></ul>";
+        html += '<div class="block-warn" style="margin-top:0.75rem"><p style="display:flex;gap:0.5rem;line-height:1.9;font-size:0.875rem">' +
+          '<span style="color:var(--danger);margin-top:0.35rem;display:inline-flex">' + ICONS.warn + "</span><span><strong>対象外のケース：</strong>派遣元で無期雇用されているスタッフ、60歳以上の人、有期プロジェクト業務、産休・育休などの休業の代替要員は、期間制限の対象外で抵触日は発生しません。個別の判断は派遣元の責任者に確認してください。</span></p></div>";
+        html += "</section>";
+
+        html += '<section class="card" style="margin-top:0.75rem" aria-label="マージン率計算">';
+        html += '<h3 class="font-display" style="font-size:1rem;font-weight:700">マージン率計算</h3>';
+        html += '<p style="margin-top:0.25rem;font-size:0.875rem;line-height:1.75" class="muted">マージン率 ＝（派遣料金の平均額 − 派遣労働者の賃金の平均額）÷ 派遣料金の平均額 × 100</p>';
+        html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;margin-top:0.75rem">' +
+          '<div><label class="field-label" for="margin-fee">派遣料金の平均額（円）</label><input class="input" type="number" inputmode="numeric" min="0" id="margin-fee" placeholder="例：3000" value="' + esc(state.marginFee) + '"></div>' +
+          '<div><label class="field-label" for="margin-wage">賃金の平均額（円）</label><input class="input" type="number" inputmode="numeric" min="0" id="margin-wage" placeholder="例：2100" value="' + esc(state.marginWage) + '"></div></div>';
+        html += '<button type="button" class="btn-primary" data-action="calc-margin" style="margin-top:0.75rem;min-height:3rem;font-size:1rem">' + icon("calc") + " マージン率を計算する</button>";
+        if (state.marginError) {
+          html += '<p role="alert" style="margin-top:0.75rem;border-radius:0.75rem;padding:0.75rem;background:var(--danger-soft);color:var(--danger);font-weight:700;font-size:0.875rem">' + esc(state.marginError) + "</p>";
+        }
+        if (state.marginResult) {
+          var mr = state.marginResult;
+          html += '<div class="result-box" role="status" style="margin-top:0.75rem">' +
+            '<p style="font-size:0.875rem;font-weight:700;color:var(--accent)">マージン率</p>' +
+            '<p class="font-display" style="font-size:1.875rem;font-weight:900;line-height:1.3">' + esc(mr.rate) + '<span style="font-size:1.125rem"> ％</span></p>' +
+            '<div class="tl-bar" style="margin-top:0.5rem;background:var(--amber-soft)"><div class="fill" style="background:var(--accent);width:' + mr.wagePct + '%"></div><span class="label">賃金 ' + esc(mr.wagePctLabel) + "％ ＋ マージン " + esc(mr.rate) + "％</span></div>" +
+            '<p style="margin-top:0.5rem;font-size:0.875rem">差額（料金 − 賃金）は ' + esc(mr.diff) + " 円です。</p></div>";
+        }
+        html += '<p style="margin-top:0.75rem;font-size:0.875rem;line-height:1.9" class="muted">派遣元には、マージン率や派遣料金・賃金の平均額、教育訓練の内容などを事業所ごとにインターネット等で<strong>公開する義務</strong>があります。マージン分がすべて利益になるわけではなく、社会保険料の会社負担分、有給休暇の費用、教育訓練費、会社の運営費がここから賄われます。</p>';
+        html += "</section>";
+        return html;
+      }
+
+      /* ============ 営業シナリオ集 ============ */
+      function scenariosHTML() {
+        var html = '<div class="card">';
+        html += '<h2 class="font-display" style="display:flex;align-items:center;gap:0.5rem;font-size:1.125rem;font-weight:700"><span style="color:var(--accent)">' + ICONS.briefcase + '</span> 営業シナリオ集</h2>';
+        html += '<p style="margin-top:0.25rem;font-size:0.875rem;line-height:1.75" class="muted">携帯ショップなどの現場で起きやすい場面をケース形式でまとめました。各ケースは「場面／NG対応／OK対応／根拠」の構成です。</p></div>';
+        html += '<div style="display:flex;flex-direction:column;gap:0.75rem;margin-top:0.75rem">';
+        SCENARIOS.forEach(function (s, i) {
+          html += '<section class="card" aria-label="ケース' + (i + 1) + "：" + esc(s.title) + '">' +
+            '<p style="font-size:0.75rem;font-weight:700;color:var(--accent)">ケース ' + (i + 1) + "</p>" +
+            '<h3 class="font-display" style="margin-top:0.25rem;font-size:1.125rem;font-weight:700;line-height:1.5">' + esc(s.title) + "</h3>" +
+            '<p style="margin-top:0.75rem;line-height:1.9"><span class="case-label" style="color:var(--dim)">場面　</span>' + esc(s.scene) + "</p>" +
+            '<div style="margin-top:0.75rem;border-radius:0.75rem;padding:0.75rem;background:var(--danger-soft)"><p class="case-label" style="color:var(--danger)">NG対応</p><p style="margin-top:0.25rem;line-height:1.9;font-size:0.9375rem">' + esc(s.ng) + "</p></div>" +
+            '<div style="margin-top:0.5rem;border-radius:0.75rem;padding:0.75rem;background:var(--accent-soft)"><p class="case-label" style="color:var(--accent)">OK対応</p><p style="margin-top:0.25rem;line-height:1.9;font-size:0.9375rem">' + esc(s.ok) + "</p></div>" +
+            '<p style="margin-top:0.75rem;font-size:0.875rem;line-height:1.75" class="muted"><span class="case-label">根拠　</span>' + esc(s.basis) + "</p></section>";
+        });
+        html += "</div>";
+        return html;
+      }
+
+      /* ============ 派遣先向けFAQ ============ */
+      function faqHTML() {
+        var html = '<div class="card">';
+        html += '<h2 class="font-display" style="display:flex;align-items:center;gap:0.5rem;font-size:1.125rem;font-weight:700"><span style="color:var(--accent)">' + ICONS.message + '</span> 派遣先向けFAQ</h2>';
+        html += '<p style="margin-top:0.25rem;font-size:0.875rem;line-height:1.75" class="muted">派遣先からよく聞かれる質問と、営業としての模範的な答え方です。各回答に「答え方のポイント」も付けています。</p></div>';
+        html += '<div style="display:flex;flex-direction:column;gap:0.75rem;margin-top:0.75rem">';
+        FAQS.forEach(function (f, i) {
+          html += '<section class="card" aria-label="質問' + (i + 1) + '">' +
+            '<h3 class="font-display" style="display:flex;gap:0.5rem;font-size:1.0625rem;font-weight:700;line-height:1.6"><span style="color:var(--accent);flex-shrink:0">Q' + (i + 1) + ".</span><span>" + esc(f.q) + "</span></h3>" +
+            '<p style="margin-top:0.5rem;line-height:2">' + esc(f.a) + "</p>" +
+            '<p style="margin-top:0.75rem;border-radius:0.75rem;padding:0.75rem;background:var(--surface-2);font-size:0.875rem;line-height:1.75"><strong style="color:var(--accent)">答え方のポイント：</strong>' + esc(f.point) + "</p></section>";
+        });
+        html += "</div>";
         return html;
       }
 
@@ -1095,26 +1437,83 @@
           state.cardFlipped = false;
           render();
         } else if (action === "quiz-start") {
-          state.quizPhase = "playing"; state.quizIdx = 0; state.quizPicked = null; state.quizAnswers = [];
+          startQuiz("normal", QUIZ.map(function (_, i) { return i; }));
+        } else if (action === "exam-start") {
+          startQuiz("exam", shuffledIdxs(10));
+        } else if (action === "review-start") {
+          var rset = [];
+          QUIZ.forEach(function (q, i) { if (state.wrongIds[q.id]) rset.push(i); });
+          if (rset.length > 0) startQuiz("review", rset);
+        } else if (action === "quiz-intro") {
+          state.quizPhase = "intro"; state.quizPicked = null;
           render(); scrollToTop();
         } else if (action === "quiz-pick") {
-          if (state.quizPicked !== null) return;
-          state.quizPicked = parseInt(el.getAttribute("data-idx"), 10);
-          render();
+          var pick = parseInt(el.getAttribute("data-idx"), 10);
+          if (state.quizMode === "exam") {
+            state.quizPicked = pick;
+            state.quizPicks[state.quizIdx] = pick;
+            render();
+          } else {
+            if (state.quizPicked !== null) return;
+            state.quizPicked = pick;
+            state.quizPicks[state.quizIdx] = pick;
+            var pq = QUIZ[state.quizSet[state.quizIdx]];
+            if (pick === pq.answer) {
+              if (state.quizMode === "review") delete state.wrongIds[pq.id];
+            } else {
+              state.wrongIds[pq.id] = true;
+            }
+            render();
+          }
         } else if (action === "quiz-next") {
-          var q = QUIZ[state.quizIdx];
-          state.quizAnswers = state.quizAnswers.concat([state.quizPicked === q.answer]);
+          if (state.quizPicked === null) return;
           state.quizPicked = null;
-          if (state.quizIdx === QUIZ.length - 1) {
-            state.quizPhase = "done";
-            var score = quizScore();
-            if (state.bestScore === null || score > state.bestScore) state.bestScore = score;
-            var now = new Date();
-            state.attempts = [{ date: (now.getMonth() + 1) + "月" + now.getDate() + "日", score: score, total: QUIZ.length }].concat(state.attempts);
+          if (state.quizIdx === state.quizSet.length - 1) {
+            finishQuiz();
           } else {
             state.quizIdx += 1;
+            render(); scrollToTop();
           }
-          render(); scrollToTop();
+        } else if (action === "calc-tekishoku") {
+          var cInput = document.getElementById("calc-start");
+          var cv = cInput ? cInput.value : "";
+          state.calcStart = cv; state.calcResult = null; state.calcError = "";
+          if (!cv) {
+            state.calcError = "開始日を入力してください。";
+          } else {
+            var cp = cv.split("-");
+            var cy = parseInt(cp[0], 10), cm = parseInt(cp[1], 10), cd = parseInt(cp[2], 10);
+            var limit = new Date(cy + 3, cm - 1, cd);
+            if (limit.getMonth() !== cm - 1) limit = new Date(cy + 3, cm, 0);
+            var lastDay = new Date(limit.getFullYear(), limit.getMonth(), limit.getDate() - 1);
+            state.calcResult = { last: fmtDate(lastDay), tekishoku: fmtDate(limit) };
+          }
+          render();
+        } else if (action === "calc-margin") {
+          var fInput = document.getElementById("margin-fee");
+          var wInput = document.getElementById("margin-wage");
+          state.marginFee = fInput ? fInput.value : "";
+          state.marginWage = wInput ? wInput.value : "";
+          state.marginResult = null; state.marginError = "";
+          var fee = parseFloat(state.marginFee);
+          var wage = parseFloat(state.marginWage);
+          if (isNaN(fee) || fee <= 0) {
+            state.marginError = "派遣料金の平均額を入力してください（0より大きい金額）。";
+          } else if (isNaN(wage) || wage < 0) {
+            state.marginError = "賃金の平均額を入力してください。";
+          } else if (wage > fee) {
+            state.marginError = "賃金の平均額が派遣料金の平均額を超えています。入力を確認してください。";
+          } else {
+            var rate = Math.round(((fee - wage) / fee) * 1000) / 10;
+            var wagePct = Math.round((wage / fee) * 1000) / 10;
+            state.marginResult = {
+              rate: rate.toFixed(1),
+              wagePct: wagePct,
+              wagePctLabel: wagePct.toFixed(1),
+              diff: (fee - wage).toLocaleString("ja-JP")
+            };
+          }
+          render();
         } else if (action === "check-toggle") {
           var cid = el.getAttribute("data-id");
           if (state.checklist[cid]) delete state.checklist[cid];
