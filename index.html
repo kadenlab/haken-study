@@ -1,0 +1,885 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>派遣法 学習ツール 共有版</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f4f6f3;
+        --surface: #ffffff;
+        --surface-2: #eef3ee;
+        --text: #1e2a38;
+        --dim: #5d6b7a;
+        --border: #dde3da;
+        --accent: #0f766e;
+        --accent-ink: #ffffff;
+        --accent-soft: #e0f0ec;
+        --amber: #b45309;
+        --amber-soft: #fdf0dd;
+        --danger: #dc2626;
+        --danger-soft: #fdecec;
+        --font-display: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif;
+        --font-body: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #12181d;
+          --surface: #1c242c;
+          --surface-2: #232e38;
+          --text: #eef3f1;
+          --dim: #9fb0a8;
+          --border: #2f3c46;
+          --accent: #2dd4bf;
+          --accent-ink: #0b2420;
+          --accent-soft: #173832;
+          --amber: #f2b25c;
+          --amber-soft: #3a2c14;
+          --danger: #f87171;
+          --danger-soft: #3d1d1d;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font-body);
+        font-size: 16px;
+        line-height: 1.6;
+      }
+      button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+      button, [role="button"] { min-height: 2.25rem; }
+      .font-display { font-family: var(--font-display); }
+      .wrap { max-width: 42rem; margin: 0 auto; padding: 0 1rem; }
+
+      /* Header nav */
+      header {
+        position: sticky; top: 0; z-index: 10;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+        padding-top: env(safe-area-inset-top);
+      }
+      nav.main-nav { display: flex; gap: 0.25rem; padding: 0.5rem 0.75rem; max-width: 42rem; margin: 0 auto; }
+      .nav-btn {
+        flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px;
+        border-radius: 0.75rem; padding: 0.45rem 0.25rem;
+        font-size: 11px; font-weight: 700; color: var(--dim);
+        min-height: 3rem;
+      }
+      .nav-btn.active { background: var(--accent-soft); color: var(--accent); }
+      .nav-btn svg { width: 20px; height: 20px; }
+
+      main { padding: 1rem 0 2.5rem; }
+
+      /* Generic surfaces */
+      .card { background: var(--surface); border-radius: 1.5rem; padding: 1.25rem; }
+      .card-sm { background: var(--surface); border-radius: 1rem; padding: 1rem; }
+      .btn-primary {
+        display: flex; width: 100%; align-items: center; justify-content: center; gap: 0.5rem;
+        border-radius: 1rem; padding: 0.9rem 1rem;
+        font-family: var(--font-display); font-size: 1.125rem; font-weight: 700;
+        background: var(--accent); color: var(--accent-ink);
+        min-height: 3.25rem;
+      }
+      .btn-ghost {
+        display: flex; align-items: center; justify-content: center; gap: 0.25rem;
+        border-radius: 0.75rem; background: var(--surface); padding: 0.6rem 0.75rem;
+        font-size: 0.875rem; font-weight: 700; min-height: 2.75rem;
+      }
+      .pill {
+        display: inline-flex; align-items: center; gap: 0.25rem;
+        border-radius: 999px; padding: 0.3rem 0.75rem; font-size: 0.875rem; font-weight: 700;
+      }
+
+      /* Home */
+      .ring-wrap { position: relative; width: 132px; height: 132px; flex-shrink: 0; }
+      .ring-wrap svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+      .ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+      .stat-row { display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.875rem; }
+      .stat-row dt { color: var(--dim); }
+      .stat-row dd { margin: 0; font-weight: 700; }
+      .lesson-row {
+        display: flex; width: 100%; align-items: center; gap: 0.75rem; text-align: left;
+        background: var(--surface); border-radius: 1rem; padding: 1rem; min-height: 4.5rem;
+      }
+      .lesson-num {
+        display: flex; width: 2.5rem; height: 2.5rem; flex-shrink: 0; align-items: center; justify-content: center;
+        border-radius: 999px; font-family: var(--font-display); font-size: 1rem; font-weight: 900;
+        background: var(--surface-2); color: var(--dim);
+      }
+      .lesson-num.done { background: var(--accent); color: var(--accent-ink); }
+
+      /* Lesson reader */
+      .block-analogy { background: var(--amber-soft); border-radius: 1rem; padding: 1rem; }
+      .block-warn { background: var(--danger-soft); border-radius: 1rem; padding: 1rem; }
+      .block-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+      .block-list li { display: flex; gap: 0.5rem; background: var(--surface-2); border-radius: 0.75rem; padding: 0.75rem; line-height: 1.75; }
+      .block-list svg { flex-shrink: 0; margin-top: 0.3rem; color: var(--accent); }
+      .points-box { border: 2px solid var(--accent); background: var(--accent-soft); border-radius: 1rem; padding: 1rem; }
+      .points-box ol { margin: 0.5rem 0 0; padding-left: 1.25rem; line-height: 1.75; }
+      .points-box li + li { margin-top: 0.25rem; }
+      .diagram-box { background: var(--surface-2); border-radius: 1rem; padding: 0.75rem; margin: 0; }
+      .diagram-box figcaption { margin-top: 0.25rem; text-align: center; font-size: 0.875rem; color: var(--dim); }
+      .compare-grid { display: grid; grid-template-columns: 64px 1fr 1fr; gap: 0.25rem; font-size: 0.875rem; }
+      .compare-grid .head { padding: 0.5rem; font-weight: 700; color: var(--dim); }
+      .compare-grid .name { border-radius: 0.5rem; padding: 0.5rem; font-weight: 700; color: #fff; }
+      .compare-grid .cell { border-radius: 0.5rem; background: var(--surface); padding: 0.5rem; }
+      .tl-bar { position: relative; height: 1.75rem; border-radius: 999px; overflow: hidden; }
+      .tl-bar .fill { position: absolute; top: 0; bottom: 0; left: 0; width: 78%; border-radius: 999px; }
+      .tl-bar .label { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #fff; font-size: 0.875rem; }
+      .twoways { display: grid; gap: 0.5rem; margin: 0; }
+      @media (min-width: 640px) { .twoways { grid-template-columns: 1fr 1fr; } }
+      .twoways > div { border-radius: 1rem; padding: 1rem; }
+
+      /* Flashcards */
+      .flip-scene { perspective: 1200px; }
+      .flip-inner { position: relative; height: 300px; transform-style: preserve-3d; transition: transform 0.45s ease; }
+      .flip-inner.flipped { transform: rotateY(180deg); }
+      .flip-face {
+        position: absolute; inset: 0; border-radius: 1.5rem; padding: 1.5rem;
+        backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      }
+      .flip-front { background: var(--surface); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+      .flip-back { background: var(--accent-soft); transform: rotateY(180deg); display: flex; flex-direction: column; justify-content: center; overflow-y: auto; }
+      @media (prefers-reduced-motion: reduce) { .flip-inner { transition: none; } }
+
+      /* Quiz */
+      .quiz-bar { height: 0.5rem; border-radius: 999px; background: var(--border); overflow: hidden; }
+      .quiz-bar > div { height: 100%; border-radius: 999px; background: var(--accent); transition: width 0.3s ease; }
+      .choice-btn {
+        display: flex; width: 100%; align-items: center; gap: 0.75rem; text-align: left;
+        border-radius: 1rem; padding: 1rem; font-size: 1rem; font-weight: 500;
+        background: var(--surface); color: var(--text); min-height: 3.5rem;
+      }
+      .choice-btn.correct { background: var(--accent-soft); outline: 2px solid var(--accent); }
+      .choice-btn.wrong { background: var(--danger-soft); outline: 2px solid var(--danger); }
+      .choice-btn:disabled { opacity: 1; cursor: default; }
+
+      /* Checklist */
+      .check-row {
+        display: flex; width: 100%; align-items: flex-start; gap: 0.75rem; text-align: left;
+        background: var(--surface); border-radius: 1rem; padding: 1rem; min-height: 4rem;
+      }
+      .check-box {
+        margin-top: 0.2rem; width: 1.4rem; height: 1.4rem; flex-shrink: 0;
+        border: 2px solid var(--dim); border-radius: 0.4rem;
+        display: flex; align-items: center; justify-content: center; color: transparent;
+      }
+      .check-row.checked .check-box { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+      .check-row.checked .check-label { color: var(--dim); text-decoration: line-through; }
+
+      .icon { width: 1.15em; height: 1.15em; flex-shrink: 0; vertical-align: -0.2em; }
+      svg { width: 20px; height: 20px; }
+      .stack > * + * { margin-top: 1.25rem; }
+      .stack-sm > * + * { margin-top: 0.5rem; }
+      .muted { color: var(--dim); }
+      a { color: var(--accent); }
+      h1, h2, h3 { margin: 0; }
+      p { margin: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="top-anchor" aria-hidden="true"></div>
+    <header>
+      <nav class="main-nav" aria-label="メイン" id="main-nav"></nav>
+    </header>
+    <main>
+      <div class="wrap" id="app"></div>
+    </main>
+
+    <script>
+      "use strict";
+      /* ============ アイコン（インラインSVG） ============ */
+      var ICONS = {
+        home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>',
+        layers: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>',
+        help: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>',
+        list: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l2 2 4-4"/><path d="M3 7l2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>',
+        check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
+        x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>',
+        left: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>',
+        right: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>',
+        bulb: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>',
+        warn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>',
+        trophy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>',
+        book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+        shuffle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18h4l10-12h4"/><path d="m17 3 3 3-3 3"/><path d="M2 6h4l2.5 3"/><path d="M13.5 15 16 18h4"/><path d="m17 15 3 3-3 3"/></svg>',
+        redo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>',
+        clip: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>',
+        ext: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>'
+      };
+      function icon(name, cls) {
+        return '<span class="icon ' + (cls || "") + '" style="display:inline-flex">' + ICONS[name] + "</span>";
+      }
+      function esc(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+    </script>
+
+    <script>
+      "use strict";
+      /* ============ カリキュラムデータ（元ツールと同一内容） ============ */
+      var MHLW_URL = "https://www.mhlw.go.jp/content/000852548.pdf?sc_vid=17851104000918737983019091189";
+
+      var LESSONS = [
+        {
+          id: "triangle", no: 1, title: "派遣の三角関係", minutes: 3,
+          intro: "派遣は「雇う会社」と「仕事を指示する会社」が分かれている働き方です。この三角形が分かれば、派遣法の半分は理解できたも同然です。",
+          blocks: [
+            { type: "diagram", kind: "triangle" },
+            { type: "text", text: "派遣スタッフを雇っているのは派遣会社（派遣元）です。給料を払うのも、社会保険に入れるのも派遣元。いっぽう、日々の仕事の指示（何をしてほしいか、シフト、接客のやり方）を出すのは、実際に働くお店や会社（派遣先）です。" },
+            { type: "analogy", title: "例え話：タレントとテレビ局", text: "タレントは芸能事務所に所属して、給料は事務所からもらいます。でも撮影現場では、テレビ局のディレクターの指示で動きます。派遣もこれと同じ。「所属は派遣元、現場の指示は派遣先」と覚えてください。" },
+            { type: "text", text: "派遣元と派遣先のあいだでは「労働者派遣契約」という会社同士の契約を結びます。スタッフと派遣先のあいだには雇用契約はありません。ここが直接雇用との一番の違いです。" }
+          ],
+          points: [
+            "雇用と給料は派遣元、指揮命令は派遣先",
+            "スタッフと派遣先の間に雇用契約はない",
+            "派遣元⇔派遣先は「労働者派遣契約」で結ばれる"
+          ],
+          example: { title: "携帯ショップの例", text: "Aさんが派遣スタッフとして携帯ショップで働く場合、Aさんの給料は派遣会社から支払われます。でも「今日は受付をお願いします」と指示するのはショップの店長です。Aさんが休みを取りたいときは、まず派遣会社の担当者に連絡するのが基本ルートです。" }
+        },
+        {
+          id: "compare", no: 2, title: "派遣・請負・紹介・直接雇用の違い", minutes: 3,
+          intro: "「人を連れてくる仕組み」は4種類あります。違いはたった2つの質問で見分けられます。「雇っているのは誰？」「仕事の指示を出すのは誰？」です。",
+          blocks: [
+            { type: "diagram", kind: "compare" },
+            { type: "text", text: "請負は、仕事の完成そのものを頼む仕組みです。作業スタッフを雇うのも、指示を出すのも請負会社の責任者。発注した側が作業スタッフに直接指示を出すと、実質は派遣なのに請負の形をしている「偽装請負」になってしまいます。" },
+            { type: "analogy", title: "例え話：引っ越しで考える", text: "引っ越し業者に丸ごと頼むのが請負（作業員への指示は業者のリーダーが出す）。「この人いいな」と紹介してもらって自社で雇うのが職業紹介。最初から自社で採用するのが直接雇用。そして派遣は、所属は人材会社、現場の指示は自社という合わせ技です。" },
+            { type: "text", text: "職業紹介はマッチングだけの仕組みで、雇用契約は就職先の会社と本人のあいだで結ばれます。紹介会社が給料を払うことはありません。" }
+          ],
+          points: [
+            "見分け方は「雇うのは誰？」「指示するのは誰？」の2問",
+            "請負で発注側が直接指示すると偽装請負になる",
+            "紹介は仲介だけ。雇用は就職先と直接結ぶ"
+          ],
+          example: { title: "家電量販店の例", text: "量販店が「週末だけ販売応援がほしい」と言う場合、スタッフに売り場で直接指示を出したいなら派遣が向いています。「配送設置まで一式やってほしい」なら、作業の完成を頼む請負が向いています。目的で仕組みを選ぶのが営業の第一歩です。" }
+        },
+        {
+          id: "prohibited", no: 3, title: "絶対ダメ！禁止事項", minutes: 4,
+          intro: "派遣には「やってはいけないこと」がはっきり決まっています。商談で相手から頼まれても、ここは断らなければいけないラインです。",
+          blocks: [
+            { type: "list", items: [
+              "二重派遣：派遣先が、受け入れたスタッフをさらに別の会社で働かせること",
+              "特定行為：派遣先が事前に面接したり、履歴書を見て人を選んだりすること（紹介予定派遣は例外）",
+              "日雇派遣：30日以内の短い雇用契約での派遣は原則禁止",
+              "離職後1年以内：辞めた会社へ、1年以内に派遣スタッフとして戻る（戻す）こと",
+              "派遣できない業務：港湾運送・建設・警備・医療関係の業務（医療は紹介予定派遣や産休の代替など一部例外あり）"
+            ] },
+            { type: "analogy", title: "例え話：なぜ面接がダメなの？", text: "派遣は「この仕事ができる人をお願いします」という仕事単位の仕組みで、「この人をください」という人単位の選び方をすると、実質は採用面接と同じになってしまいます。だから事前面接や履歴書での選考は禁止。代わりに、必要なスキルを伝えて条件に合う人を派遣してもらう形にします。" },
+            { type: "warn", text: "禁止事項にあたる派遣を受け入れてしまうと、派遣先がそのスタッフに直接雇用の申込みをしたとみなされる制度（労働契約申込みみなし制度）があります。「知らなかった」では済まないので、営業が先回りして止めることが大切です。" }
+          ],
+          points: [
+            "二重派遣・事前面接での選考は禁止（特定行為）",
+            "30日以内の日雇派遣と、離職後1年以内の古巣派遣は原則禁止",
+            "港湾・建設・警備・医療関係の業務には派遣できない"
+          ],
+          example: { title: "携帯ショップの例", text: "店長から「派遣の前に一度面接させて」と言われたら、それはできません。代わりに「接客経験○年、タブレット操作ができる方、という条件でお探ししますね」と、スキルや経験の条件に置き換えて提案するのが正しい対応です。" }
+        },
+        {
+          id: "three-year", no: 4, title: "3年ルールと抵触日", minutes: 4,
+          intro: "派遣には「最長3年」という期限があります。しかも期限は2種類あって、先に来た方でストップします。ここが派遣法で一番つまずきやすい場所です。",
+          blocks: [
+            { type: "diagram", kind: "timeline3" },
+            { type: "text", text: "1つ目は「事業所単位」の制限。そのお店・事業所では、派遣を最長3年までしか受け入れられません。人が入れ替わっても、派遣会社が変わっても、カウントは続きます。ただし、派遣先が過半数労働組合などの意見を聴く手続きをすれば、さらに3年まで延長できます。" },
+            { type: "text", text: "2つ目は「個人単位」の制限。同じ人が、同じ課（組織単位）で働けるのは最長3年まで。こちらは延長できません。3年を超えて同じ人に働いてもらいたい場合は、別の課へ移る、派遣先が直接雇用する、派遣元で無期雇用に転換する、といった出口が必要です。" },
+            { type: "analogy", title: "例え話：駐車場の制限時間", text: "事業所単位は「この駐車場は最大3時間まで」という場所のルール、個人単位は「この車は最大3時間まで」という車のルール。どちらか早い方で出なければいけません。その「出なければいけない日」が抵触日です。" },
+            { type: "list", items: [
+              "抵触日＝派遣可能期間の最終日の「翌日」。この日以降は受け入れNG",
+              "例外：無期雇用派遣、60歳以上の人、産休・育休などの代替要員は期間制限の対象外",
+              "派遣の空白が3か月を超えると、カウントはリセットされる"
+            ] }
+          ],
+          points: [
+            "事業所単位3年（延長あり）と個人単位3年（延長なし）の2本立て",
+            "抵触日は「最終日の翌日」。先に来た方でストップ",
+            "3年を超えたいなら、課の異動・直接雇用・無期転換が出口"
+          ],
+          example: { title: "携帯ショップの例", text: "2027年4月から派遣を受け入れたショップの事業所単位の抵触日は2030年4月1日です。その間に何人スタッフが入れ替わっても、この日付は動きません。営業は契約前に、相手の事業所の抵触日を必ず確認してから提案します。" }
+        },
+        {
+          id: "contracts", no: 5, title: "契約・就業条件の明示と台帳", minutes: 3,
+          intro: "派遣は「働く前に、条件を書面ではっきりさせる」ことが徹底されている仕組みです。口約束で始めないのが鉄則です。",
+          blocks: [
+            { type: "list", items: [
+              "労働者派遣契約（派遣元⇔派遣先）：業務内容、就業場所、指揮命令をする人、就業日・時間などを決める",
+              "就業条件の明示（派遣元→スタッフ）：派遣先の名前、給料、勤務時間、抵触日などを、働く前に書面やメールで伝える",
+              "派遣料金の明示（派遣元→スタッフ）：派遣先から支払われる料金も伝える決まり",
+              "管理台帳（派遣元・派遣先の両方）：派遣の記録を作って3年間保存する"
+            ] },
+            { type: "analogy", title: "例え話：旅行の行程表と日記", text: "就業条件の明示は「旅行の行程表」。行き先・時間・費用を出発前に全員で共有するから、当日のトラブルが減ります。台帳は「旅行の日記」。後から「あのときどうだった？」と聞かれても、記録があれば正確に答えられます。" },
+            { type: "text", text: "派遣先は契約の前に、事業所単位の抵触日を派遣元へ通知します。派遣元はそれをスタッフへの就業条件の明示に書き込むので、スタッフ自身も自分の期限を知ることができます。" }
+          ],
+          points: [
+            "契約は会社同士、明示はスタッフへ、どちらも書面が基本",
+            "スタッフには給料だけでなく派遣料金も明示される",
+            "台帳は派遣元・派遣先の両方が作り、3年保存"
+          ],
+          example: { title: "携帯ショップの例", text: "Aさんがショップで働き始める前に、派遣会社から「派遣先は○○ショップ△△店、時給○○円、土日勤務あり、抵触日は○年○月○日」と書かれた明示書面が渡されます。条件が思っていたのと違えば、働き始める前に確認できる仕組みです。" }
+        },
+        {
+          id: "treatment", no: 6, title: "待遇の決め方2方式とマージン率", minutes: 4,
+          intro: "「派遣スタッフの待遇はどう決めるの？」——答えは2つの方式のどちらかです。商談で必ず聞かれるテーマなので、両方の名前と違いを押さえましょう。",
+          blocks: [
+            { type: "diagram", kind: "twoways" },
+            { type: "text", text: "「派遣先均等・均衡方式」は、派遣先で同じ仕事をしている正社員などと比べて、待遇のバランスを取る方式。派遣先は、自社の社員の待遇情報を派遣元へ提供する必要があります。" },
+            { type: "text", text: "「労使協定方式」は、派遣会社の労使協定（会社と労働者側の約束）で待遇を決める方式。同じ種類の仕事の平均的な賃金以上にする、といった基準で決めます。派遣先から待遇情報をもらう必要がないため、多くの派遣会社がこちらを採用しています。" },
+            { type: "analogy", title: "例え話：マージン率は「仲介の取り分」の表示", text: "派遣先が派遣会社に払う料金のうち、スタッフの給料などに使われず派遣会社の収入になる割合がマージン率です。フリーマーケットの手数料表示のように、派遣会社はこの割合を公表する義務があります。「料金の○％が会社の分」と最初から見える化されている、と考えてください。" }
+          ],
+          points: [
+            "方式は2つ：派遣先の社員と比べる「均等・均衡方式」と、労使協定で決める「労使協定方式」",
+            "労使協定方式は派遣先の待遇情報が不要で、採用する会社が多い",
+            "マージン率は派遣会社が公表しなければならない"
+          ],
+          example: { title: "携帯ショップの例", text: "ショップの責任者から「御社のマージン率は？」と聞かれたら、公表している数字をそのまま答えます。「料金には給料のほか、社会保険料や教育訓練、有給の費用も含まれています」と内訳の考え方まで添えると、納得してもらいやすくなります。" }
+        },
+        {
+          id: "responsibility", no: 7, title: "責任分担と2つの措置", minutes: 3,
+          intro: "「何かあったら誰が責任を持つの？」と「3年たったスタッフをどうするの？」。この2つに答えられるようになると、派遣先の不安はぐっと減ります。",
+          blocks: [
+            { type: "list", items: [
+              "派遣先の責任：勤務時間の管理、安全衛生、現場での配慮など「働いている最中」のこと",
+              "派遣元の責任：給料の支払い、雇用契約、社会保険など「雇っている会社」としてのこと",
+              "雇用安定措置：個人単位の3年に近づいたら、派遣元が取る措置（直接雇用の依頼、新しい派遣先の提供、無期雇用への転換、教育訓練など）",
+              "キャリアアップ措置：派遣元が行う教育訓練やキャリア相談。スタッフの成長を支える義務"
+            ] },
+            { type: "analogy", title: "例え話：サッカーのレンタル移籍", text: "レンタル先のクラブ（派遣先）は練習や試合での起用に責任を持ち、保有クラブ（派遣元）は契約や給料に責任を持ちます。そして期限が近づいたら、保有クラブは選手の次のステップ（完全移籍＝直接雇用、新しい移籍先、正社員契約＝無期転換）を用意します。これが雇用安定措置のイメージです。" },
+            { type: "text", text: "雇用安定措置は「3年たったら終わり」ではなく、「その先の働き方を派遣元が責任を持ってつなぐ」ための仕組みです。営業の場では、派遣先への直接雇用の依頼もこの措置のひとつとして行われます。" }
+          ],
+          points: [
+            "働いている最中のことは派遣先、雇用のことは派遣元が責任",
+            "雇用安定措置＝3年の先の働き方を派遣元がつなぐ仕組み",
+            "教育訓練とキャリア相談は派遣元の義務（キャリアアップ措置）"
+          ],
+          example: { title: "携帯ショップの例", text: "スタッフの残業が増えてきたら、勤務時間を管理するのはショップ側の責任。いっぽう給料の計算や支払いは派遣会社の責任です。「困りごとはどちらに相談すればいいか」が分かると、派遣先もスタッフも安心できます。" }
+        },
+        {
+          id: "scenario", no: 8, title: "携帯ショップ営業シナリオ編", minutes: 4,
+          intro: "最後は実践編です。携帯ショップへの初めての商談を想定して、ここまでの知識がどう使われるかを流れで見てみましょう。",
+          blocks: [
+            { type: "list", items: [
+              "①ヒアリング：繁忙期（新機種発売・新生活シーズン）はいつか、足りないのは受付か販売か、土日勤務は必要か",
+              "②ルールチェック：禁止業務に当たらないか、その事業所の抵触日はいつか、短期希望が日雇派遣に当たらないか",
+              "③条件のすり合わせ：必要なスキル・経験を「人」ではなく「条件」で確認する（面接での選考はできない）",
+              "④提案：料金とマージン率、待遇の決定方式、3年到達時の出口までセットで説明する",
+              "⑤スタート後：就業条件の明示が済んでいるか、指揮命令者が誰かを現場と確認する"
+            ] },
+            { type: "analogy", title: "会話例：その依頼、こう受け替える", text: "店長「来週から2週間だけ、短期でお願いできる？」→ 30日以内の雇用契約での派遣は原則できないので、「1か月以上の契約で、週3日勤務のような形はいかがですか」と期間と日数の組み合わせで代替案を出します。店長「面接で選びたい」→「面接はできない決まりですが、接客経験とスキルの条件でマッチする方をご紹介します」と条件提示に置き換えます。" },
+            { type: "warn", text: "断るだけの営業は信頼を失います。禁止事項は「できません」で終わらせず、必ず「代わりにこうできます」をセットで出すこと。それがルールに強い営業の見せ方です。" }
+          ],
+          points: [
+            "商談の流れは「聞く→ルール確認→条件化→提案→開始フォロー」",
+            "NGな依頼は、代替案とセットで答える",
+            "抵触日・マージン率・3年の出口は先回りして説明すると信頼される"
+          ],
+          example: { title: "初回訪問の締め方", text: "「今日の内容をまとめると、3月発売の新機種に合わせて受付スタッフ2名、土日勤務あり。抵触日と条件を確認して、来週水曜までに候補と料金をお持ちします」——次の一歩と期限を言って帰るのが、商談の基本の締め方です。" }
+        }
+      ];
+
+      var FLASHCARDS = [
+        { id: "tekichoku", term: "抵触日", reading: "てきしょくび", def: "派遣を受け入れられる期間（3年）の最終日の翌日。この日以降、その事業所・その課では派遣を受け入れられない。", example: "2027年4月受入開始なら抵触日は2030年4月1日。" },
+        { id: "margin", term: "マージン率", reading: "まーじんりつ", def: "派遣料金のうち、派遣会社の収入になる割合。派遣会社は公表する義務がある。", example: "料金30万円・マージン率30％なら、会社の取り分は9万円。" },
+        { id: "koyo-antei", term: "雇用安定措置", reading: "こようあんていそち", def: "個人単位の3年に近づいたスタッフに、派遣元が取る措置。直接雇用の依頼、新しい派遣先の提供、無期転換、教育訓練など。", example: "「3年の先の働き方をつなぐ」派遣元の責任。" },
+        { id: "senpatsu", term: "専ら派遣", reading: "もっぱらはけん", def: "特定の1社だけに派遣し続けること。派遣は幅広い会社へのサービスであるべきという考えから問題視される。", example: "グループ会社だけに派遣する形は要注意。" },
+        { id: "shiki-meirei", term: "指揮命令", reading: "しきめいれい", def: "仕事の進め方について指示を出すこと。派遣では派遣先が行う。", example: "「今日は受付をお願いします」は店長からの指揮命令。" },
+        { id: "niju-haken", term: "二重派遣", reading: "にじゅうはけん", def: "派遣先が、受け入れたスタッフをさらに別の会社で働かせること。禁止されている。", example: "ショップが受け入れたスタッフを系列店へ貸し出すのはNG。" },
+        { id: "tokutei", term: "特定行為", reading: "とくていこうい", def: "派遣先が事前面接や履歴書でスタッフを「選ぶ」行為。原則禁止（紹介予定派遣は例外）。", example: "「面接させて」は特定行為にあたる。" },
+        { id: "hiyatoi", term: "日雇派遣", reading: "ひやといはけん", def: "30日以内の雇用契約のスタッフを派遣すること。原則禁止で、60歳以上・昼間学生・副業（生業収入500万円以上）など例外がある。", example: "「2週間だけ」の依頼は、そのままでは受けられない。" },
+        { id: "jigyosho-tani", term: "事業所単位の期間制限", reading: "じぎょうしょたんい", def: "同じ事業所で派遣を受け入れられるのは最長3年。過半数労働組合等の意見聴取で延長できる。", example: "人が替わってもカウントは続く「場所のルール」。" },
+        { id: "kojin-tani", term: "個人単位の期間制限", reading: "こじんたんい", def: "同じ人が同じ課（組織単位）で働けるのは最長3年。延長はできない。", example: "3年を超えるなら課の異動か直接雇用が必要。" },
+        { id: "roshi", term: "労使協定方式", reading: "ろうしきょうていほうしき", def: "派遣会社の労使協定で待遇を決める方式。同種の仕事の平均賃金以上が基準。多くの派遣会社が採用。", example: "派遣先の社員情報が不要なのが特徴。" },
+        { id: "kinko", term: "派遣先均等・均衡方式", reading: "はけんさききんとう・きんこうほうしき", def: "派遣先で同じ仕事をする社員と比べて待遇のバランスを取る方式。派遣先から待遇情報の提供が必要。", example: "「隣の席の社員と比べてどうか」で決める方式。" },
+        { id: "meiji", term: "就業条件の明示", reading: "しゅうぎょうじょうけんのめいじ", def: "派遣元がスタッフへ、働く前に給料・勤務時間・派遣先・抵触日などを書面等で伝えること。", example: "旅行の行程表のように、出発前の条件共有。" },
+        { id: "daicho", term: "管理台帳", reading: "かんりだいちょう", def: "派遣元・派遣先の両方が作る派遣の記録。就業日や業務内容などを記録し、3年間保存する。", example: "後から確認できる「派遣の日記」。" },
+        { id: "minashi", term: "労働契約申込みみなし制度", reading: "ろうどうけいやくもうしこみみなしせいど", def: "禁止業務への派遣など違法な派遣があったとき、派遣先がスタッフへ直接雇用の申込みをしたとみなす制度。", example: "ルール違反の代償は「直接雇用の申込み扱い」。" },
+        { id: "careerup", term: "キャリアアップ措置", reading: "きゃりああっぷそち", def: "派遣元がスタッフに行う教育訓練やキャリア相談。派遣元の義務。", example: "接客研修や資格取得の支援など。" },
+        { id: "shokai-yotei", term: "紹介予定派遣", reading: "しょうかいよていはけん", def: "将来の直接雇用を前提とした派遣。この場合は事前の面接などが認められる。最長6か月。", example: "「お試し期間つきの採用」のような仕組み。" },
+        { id: "cooling", term: "クーリング期間", reading: "くーりんぐきかん", def: "派遣の空白が3か月を超えると、3年ルールのカウントがリセットされる仕組み。", example: "3か月と1日空けば、数え直しになる。" }
+      ];
+
+      var QUIZ = [
+        { id: "q1", chapter: "第1章 三角関係", question: "派遣スタッフに給料を支払うのは誰ですか？", choices: ["派遣先のお店", "派遣会社（派遣元）", "スタッフが所属する自治体", "お客様"], answer: 1, explanation: "雇用契約は派遣元とのあいだにあります。給料・社会保険は派遣元の担当。派遣先は日々の仕事の指示（指揮命令）を出します。" },
+        { id: "q2", chapter: "第1章 三角関係", question: "派遣スタッフと派遣先の関係として正しいのはどれですか？", choices: ["雇用契約がある", "指揮命令の関係はあるが、雇用契約はない", "業務委託契約がある", "何の関係もない"], answer: 1, explanation: "スタッフと派遣先のあいだにあるのは指揮命令の関係だけ。雇用契約は派遣元とスタッフのあいだにあります。" },
+        { id: "q3", chapter: "第2章 仕組みの違い", question: "請負の現場で、発注した会社が作業スタッフに直接細かい指示を出すと何が問題ですか？", choices: ["特に問題ない", "残業代が高くなる", "実質は派遣なのに請負の形をした「偽装請負」になる", "スタッフの給料が下がる"], answer: 2, explanation: "請負では指示を出すのは請負会社の責任者だけ。発注側が直接指示すると偽装請負と判断されるおそれがあります。" },
+        { id: "q4", chapter: "第2章 仕組みの違い", question: "職業紹介の説明として正しいのはどれですか？", choices: ["紹介会社がスタッフを雇って給料を払う", "紹介会社はマッチングだけで、雇用契約は就職先と本人が結ぶ", "紹介会社が現場で指揮命令する", "紹介された人は必ず派遣になる"], answer: 1, explanation: "職業紹介は「出会いの場」を作る仕組み。雇うのも指示するのも就職先の会社です。" },
+        { id: "q5", chapter: "第3章 禁止事項", question: "次のうち、派遣で禁止されている業務はどれですか？", choices: ["携帯ショップの受付業務", "家電量販店の販売業務", "ビルの警備業務", "コールセンター業務"], answer: 2, explanation: "派遣できない業務は港湾運送・建設・警備・医療関係業務。警備業務はそのひとつです。携帯ショップや量販店の接客・販売は派遣できます。" },
+        { id: "q6", chapter: "第3章 禁止事項", question: "派遣先から「派遣前に面接して人を選びたい」と言われました。正しい対応はどれですか？", choices: ["こっそり面接を設定する", "履歴書だけ渡す", "面接での選考（特定行為）はできないと伝え、スキルや経験の条件で探す提案をする", "面接の代わりに飲み会を設定する"], answer: 2, explanation: "事前面接や履歴書による選考は「特定行為」として禁止されています（紹介予定派遣は例外）。条件提示に置き換えるのが正しい対応です。" },
+        { id: "q7", chapter: "第3章 禁止事項", question: "日雇派遣が原則禁止とされるのは、雇用契約が何日以内の場合ですか？", choices: ["7日以内", "30日以内", "90日以内", "半年以内"], answer: 1, explanation: "30日以内の雇用契約のスタッフの派遣は原則禁止。60歳以上・昼間学生・副業で生業収入500万円以上の人などには例外があります。" },
+        { id: "q8", chapter: "第3章 禁止事項", question: "Aさんは携帯ショップを先月退職しました。このAさんを、同じショップに派遣スタッフとして送ることはできますか？", choices: ["できる", "店長の許可があればできる", "離職後1年以内はできない", "給料を下げればできる"], answer: 2, explanation: "離職後1年以内に、元の勤務先へ派遣スタッフとして働く（受け入れる）ことは禁止されています。" },
+        { id: "q9", chapter: "第4章 3年ルール", question: "「事業所単位」の3年の制限について正しいのはどれですか？", choices: ["スタッフが替わればカウントはリセットされる", "派遣会社が替わればリセットされる", "人や派遣会社が替わってもカウントは続き、意見聴取の手続きで延長できる", "延長は絶対にできない"], answer: 2, explanation: "事業所単位は「場所のルール」。人や派遣会社が替わってもカウントは続きます。延長できるのは事業所単位だけで、過半数労働組合等の意見聴取が必要です。" },
+        { id: "q10", chapter: "第4章 3年ルール", question: "「個人単位」の3年に達したスタッフに、同じ課で続けて働いてもらう方法はどれですか？", choices: ["意見聴取をすれば延長できる", "方法はない。別の課への異動、直接雇用、派遣元での無期転換などが必要", "給料を上げれば続けられる", "派遣会社を替えれば続けられる"], answer: 1, explanation: "個人単位に延長はありません。出口は「別の組織単位へ」「派遣先の直接雇用」「派遣元での無期雇用転換」などです。" },
+        { id: "q11", chapter: "第4章 3年ルール", question: "抵触日とは何の日ですか？", choices: ["契約書にサインした日", "派遣可能期間（3年）の最終日の翌日", "スタッフの誕生日", "派遣料金の支払日"], answer: 1, explanation: "抵触日は「3年の最終日の翌日」。この日以降は受け入れできません。事業所単位と個人単位で別々にあり、先に来た方でストップします。" },
+        { id: "q12", chapter: "第5章 契約・明示・台帳", question: "就業条件の明示について正しいのはどれですか？", choices: ["口頭で伝えればよい", "働き始めた後に渡せばよい", "派遣元がスタッフへ、働く前に書面等で給料・勤務時間・抵触日などを伝える", "派遣先がスタッフの家族へ伝える"], answer: 2, explanation: "明示は「働く前」がポイント。派遣先の名前、業務内容、給料、勤務時間、抵触日などを書面やメールで伝えます。" },
+        { id: "q13", chapter: "第5章 契約・明示・台帳", question: "管理台帳を作るのは誰ですか？", choices: ["派遣元だけ", "派遣先だけ", "派遣元と派遣先の両方", "スタッフ本人"], answer: 2, explanation: "台帳は両方の会社がそれぞれ作ります（派遣元管理台帳・派遣先管理台帳）。保存期間は3年間です。" },
+        { id: "q14", chapter: "第6章 待遇の2方式", question: "「労使協定方式」の説明として正しいのはどれですか？", choices: ["派遣先の社員の給料をそのままコピーする方式", "派遣会社の労使協定で、同種の仕事の平均賃金などを基準に待遇を決める方式", "スタッフが自分で給料を決める方式", "国が全員の給料を一律に決める方式"], answer: 1, explanation: "労使協定方式は派遣元側の労使協定で決める方式。派遣先から待遇情報をもらう必要がなく、採用する派遣会社が多い方式です。" },
+        { id: "q15", chapter: "第6章 待遇の2方式", question: "マージン率について正しいのはどれですか？", choices: ["秘密にしなければならない", "派遣料金のうち派遣会社の収入になる割合で、公表する義務がある", "スタッフの給料から引かれる税金の割合", "派遣先が自由に決める値引き率"], answer: 1, explanation: "マージン率は派遣料金に占める派遣会社の取り分の割合。派遣会社はインターネットなどで公表する義務があります。" },
+        { id: "q16", chapter: "第7章 責任と措置", question: "個人単位の3年に近づいたとき、派遣元が取る「雇用安定措置」に含まれないのはどれですか？", choices: ["派遣先へ直接雇用を依頼する", "新しい派遣先を提供する", "派遣元で無期雇用に転換する", "何もせず契約を終わらせる"], answer: 3, explanation: "雇用安定措置は「3年の先の働き方をつなぐ」仕組み。直接雇用の依頼、新しい派遣先の提供、無期転換、教育訓練などが含まれます。" },
+        { id: "q17", chapter: "第8章 営業シナリオ", question: "店長から「新機種発売の2週間だけ短期でお願い」と言われました。良い営業対応はどれですか？", choices: ["そのまま引き受ける", "できないとだけ言って帰る", "30日以内の派遣は原則できないと説明し、1か月以上の契約や勤務日数の調整など代替案を出す", "別の派遣会社を紹介して終わる"], answer: 2, explanation: "日雇派遣は原則禁止。ただし断るだけでは信頼を失います。「期間を延ばす」「週の勤務日数で調整する」など、代替案とセットで答えるのがルールに強い営業です。" }
+      ];
+
+      var CHECKLIST = [
+        { id: "c1", label: "訪問先の業務が「派遣できない業務」に当たらないか確認した", hint: "港湾・建設・警備・医療関係はNG。携帯ショップ・量販店の接客販売はOK" },
+        { id: "c2", label: "事業所単位の抵触日を相手に確認する質問を用意した", hint: "「初めて派遣を受け入れたのはいつ頃ですか？」から聞く" },
+        { id: "c3", label: "「面接で選びたい」と言われたときの代替案を用意した", hint: "特定行為はNG。スキル・経験の条件提示に置き換える" },
+        { id: "c4", label: "短期希望への答え（日雇派遣は原則禁止）を説明できる", hint: "30日以内は原則NG。期間延長や勤務日数での代替案もセットで" },
+        { id: "c5", label: "派遣料金とマージン率を聞かれたときの説明を用意した", hint: "公表しているマージン率と、料金に含まれる費用（社保・有給・教育訓練）" },
+        { id: "c6", label: "自社の待遇の決定方式を確認した", hint: "労使協定方式か、派遣先均等・均衡方式か" },
+        { id: "c7", label: "3年到達時の出口（雇用安定措置）を説明できる", hint: "直接雇用の依頼・別の課・無期転換・新しい派遣先" },
+        { id: "c8", label: "就業条件の明示に必要な項目を把握した", hint: "派遣先名・業務・給料・勤務時間・抵触日など" },
+        { id: "c9", label: "繁忙期のニーズを聞く質問を用意した", hint: "新機種発売・新生活シーズン、受付か販売か、土日勤務の有無" },
+        { id: "c10", label: "会社の許可番号が分かる資料と名刺を持った", hint: "派遣事業は許可制。許可番号は信頼の証明" }
+      ];
+    </script>
+
+    <script>
+      "use strict";
+      /* ============ 状態（開いている間だけ保持。保存はしない） ============ */
+      var state = {
+        tab: "home",            // home | cards | quiz | checklist
+        lessonId: null,
+        completedLessons: {},   // lessonId -> true
+        knownCards: {},         // cardId -> true
+        checklist: {},          // itemId -> true
+        bestScore: null,
+        attempts: [],           // {date, score, total}
+        // flashcards
+        cardOrder: FLASHCARDS.map(function (_, i) { return i; }),
+        cardPos: 0,
+        cardFlipped: false,
+        cardOnlyUnknown: false,
+        // quiz
+        quizPhase: "intro",     // intro | playing | done
+        quizIdx: 0,
+        quizPicked: null,
+        quizAnswers: []
+      };
+
+      var app = document.getElementById("app");
+      var nav = document.getElementById("main-nav");
+
+      var TABS = [
+        { id: "home", label: "ホーム", icon: "home" },
+        { id: "cards", label: "用語カード", icon: "layers" },
+        { id: "quiz", label: "クイズ", icon: "help" },
+        { id: "checklist", label: "商談前チェック", icon: "list" }
+      ];
+
+      /* 章・タブが変わったら、描画後に必ずページ最上部へ戻る */
+      function scrollToTop() {
+        requestAnimationFrame(function () {
+          var anchor = document.getElementById("top-anchor");
+          if (anchor && anchor.scrollIntoView) anchor.scrollIntoView({ block: "start" });
+          window.scrollTo({ top: 0, left: 0 });
+          document.documentElement.scrollTop = 0;
+          document.body.scrollTop = 0;
+        });
+      }
+
+      function render() {
+        renderNav();
+        if (state.lessonId) {
+          var lesson = null;
+          for (var i = 0; i < LESSONS.length; i++) if (LESSONS[i].id === state.lessonId) lesson = LESSONS[i];
+          app.innerHTML = lesson ? lessonHTML(lesson) : homeHTML();
+        } else if (state.tab === "home") {
+          app.innerHTML = homeHTML();
+        } else if (state.tab === "cards") {
+          app.innerHTML = cardsHTML();
+        } else if (state.tab === "quiz") {
+          app.innerHTML = quizHTML();
+        } else {
+          app.innerHTML = checklistHTML();
+        }
+        bindEvents();
+      }
+
+      function renderNav() {
+        nav.innerHTML = TABS.map(function (t) {
+          var active = state.tab === t.id && !state.lessonId;
+          return '<button type="button" class="nav-btn' + (active ? " active" : "") + '" data-action="tab" data-tab="' + t.id + '"' +
+            (active ? ' aria-current="page"' : "") + ">" + ICONS[t.icon] + "<span>" + t.label + "</span></button>";
+        }).join("");
+      }
+
+      /* ============ 図解 ============ */
+      function diagramHTML(kind) {
+        if (kind === "triangle") {
+          return '<figure class="diagram-box" aria-label="派遣の三角関係の図">' +
+            '<svg viewBox="0 0 340 235" style="display:block;margin:0 auto;width:100%;height:auto;max-width:420px" role="img" aria-label="派遣元と派遣先のあいだに派遣契約、派遣元とスタッフのあいだに雇用と給料、派遣先とスタッフのあいだに指揮命令がある図">' +
+            '<line x1="95" y1="52" x2="245" y2="52" stroke="var(--dim)" stroke-width="2" stroke-dasharray="5 4"/>' +
+            '<line x1="105" y1="70" x2="155" y2="165" stroke="var(--accent)" stroke-width="2.5"/>' +
+            '<line x1="235" y1="70" x2="185" y2="165" stroke="#b45309" stroke-width="2.5"/>' +
+            '<rect x="30" y="25" width="130" height="54" rx="12" fill="var(--accent)"/>' +
+            '<text x="95" y="49" text-anchor="middle" fill="var(--accent-ink)" font-size="16" font-weight="700">派遣元</text>' +
+            '<text x="95" y="69" text-anchor="middle" fill="var(--accent-ink)" font-size="11">派遣会社</text>' +
+            '<rect x="180" y="25" width="130" height="54" rx="12" fill="#b45309"/>' +
+            '<text x="245" y="49" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="700">派遣先</text>' +
+            '<text x="245" y="69" text-anchor="middle" fill="#ffffff" font-size="11">お店・会社</text>' +
+            '<rect x="105" y="165" width="130" height="54" rx="12" fill="var(--text)"/>' +
+            '<text x="170" y="189" text-anchor="middle" fill="var(--bg)" font-size="16" font-weight="700">派遣スタッフ</text>' +
+            '<text x="170" y="209" text-anchor="middle" fill="var(--bg)" font-size="11">働く人</text>' +
+            '<text x="170" y="40" text-anchor="middle" fill="var(--dim)" font-size="11" font-weight="700">労働者派遣契約</text>' +
+            '<text x="88" y="128" text-anchor="middle" fill="var(--accent)" font-size="12" font-weight="700">雇用・給料</text>' +
+            '<text x="252" y="128" text-anchor="middle" fill="#b45309" font-size="12" font-weight="700">指揮命令</text>' +
+            "</svg>" +
+            "<figcaption>雇うのは派遣元、指示を出すのは派遣先。スタッフと派遣先に雇用契約はありません。</figcaption></figure>";
+        }
+        if (kind === "compare") {
+          var rows = [
+            { name: "派遣", hire: "派遣会社", order: "派遣先", color: "var(--accent)" },
+            { name: "請負", hire: "請負会社", order: "請負会社", color: "#b45309" },
+            { name: "職業紹介", hire: "就職先", order: "就職先", color: "var(--dim)" },
+            { name: "直接雇用", hire: "その会社", order: "その会社", color: "var(--dim)" }
+          ];
+          var html = '<figure class="diagram-box" aria-label="4つの仕組みの比較表"><div class="compare-grid">' +
+            '<div class="head">仕組み</div><div class="head">雇うのは</div><div class="head">指示するのは</div>';
+          rows.forEach(function (r) {
+            html += '<div class="name" style="background:' + r.color + '">' + r.name + '</div>' +
+              '<div class="cell">' + r.hire + '</div><div class="cell">' + r.order + "</div>";
+          });
+          html += "</div><figcaption>違いはこの2列だけ。派遣だけが「雇う」と「指示」が分かれます。</figcaption></figure>";
+          return html;
+        }
+        if (kind === "timeline3") {
+          return '<figure class="diagram-box" style="padding:1rem" aria-label="3年ルールのタイムライン図"><div style="display:flex;flex-direction:column;gap:1rem;font-size:0.875rem">' +
+            '<div><p style="font-weight:700;color:var(--accent);margin-bottom:0.25rem">事業所単位（場所のルール）</p>' +
+            '<div class="tl-bar" style="background:var(--accent-soft)"><div class="fill" style="background:var(--accent)"></div><span class="label">最長3年 → 手続きで延長OK</span></div></div>' +
+            '<div><p style="font-weight:700;color:var(--amber);margin-bottom:0.25rem">個人単位（人のルール）</p>' +
+            '<div class="tl-bar" style="background:var(--amber-soft)"><div class="fill" style="background:#b45309"></div><span class="label">最長3年 → 延長なし</span></div></div>' +
+            '<p style="background:var(--surface);border-radius:0.75rem;padding:0.75rem">3年の最終日の<strong style="color:var(--danger)">翌日が「抵触日」</strong>。2つのうち先に来た方でストップします。</p>' +
+            "</div></figure>";
+        }
+        if (kind === "twoways") {
+          return '<figure class="twoways" aria-label="待遇の決め方2方式の図">' +
+            '<div style="background:var(--accent-soft)"><p class="font-display" style="font-size:1rem;font-weight:700;color:var(--accent)">派遣先均等・均衡方式</p>' +
+            '<p style="margin-top:0.25rem;font-size:0.875rem;line-height:1.7">比べる相手は<strong>派遣先の社員</strong>。派遣先から待遇の情報をもらって、バランスの取れた待遇にします。</p></div>' +
+            '<div style="background:var(--amber-soft)"><p class="font-display" style="font-size:1rem;font-weight:700;color:var(--amber)">労使協定方式</p>' +
+            '<p style="margin-top:0.25rem;font-size:0.875rem;line-height:1.7">決めるのは<strong>派遣元の労使協定</strong>。同種の仕事の平均賃金が基準。派遣先の情報は不要で、採用する会社が多い方式です。</p></div>' +
+            "</figure>";
+        }
+        return "";
+      }
+
+      function blockHTML(b) {
+        if (b.type === "text") return '<p style="line-height:2">' + esc(b.text) + "</p>";
+        if (b.type === "analogy") {
+          return '<div class="block-analogy"><p class="font-display" style="font-weight:700;color:var(--amber);display:flex;align-items:center;gap:0.5rem">' +
+            icon("bulb") + esc(b.title) + '</p><p style="margin-top:0.25rem;line-height:2">' + esc(b.text) + "</p></div>";
+        }
+        if (b.type === "list") {
+          return '<ul class="block-list">' + b.items.map(function (item) {
+            return "<li>" + icon("check") + "<span>" + esc(item) + "</span></li>";
+          }).join("") + "</ul>";
+        }
+        if (b.type === "warn") {
+          return '<div class="block-warn"><p style="display:flex;gap:0.5rem;line-height:2">' +
+            '<span style="color:var(--danger);margin-top:0.35rem;display:inline-flex">' + ICONS.warn + "</span><span>" + esc(b.text) + "</span></p></div>";
+        }
+        if (b.type === "diagram") return diagramHTML(b.kind);
+        return "";
+      }
+
+      /* ============ レッスン ============ */
+      function lessonHTML(lesson) {
+        var idx = -1;
+        LESSONS.forEach(function (l, i) { if (l.id === lesson.id) idx = i; });
+        var prev = idx > 0 ? LESSONS[idx - 1] : null;
+        var next = idx < LESSONS.length - 1 ? LESSONS[idx + 1] : null;
+        var completed = !!state.completedLessons[lesson.id];
+        var html = "<article>";
+        html += '<button type="button" class="pill" data-action="back" style="background:var(--surface);color:var(--dim);margin-bottom:0.75rem" aria-label="レッスン一覧に戻る">' + icon("left") + " 一覧へ</button>";
+        html += '<p style="font-size:0.875rem;font-weight:700;color:var(--accent)">第' + lesson.no + "章 ・ 約" + lesson.minutes + "分</p>";
+        html += '<h2 class="font-display" style="margin-top:0.25rem;font-size:1.5rem;font-weight:900;line-height:1.4">' + esc(lesson.title) + "</h2>";
+        html += '<p style="margin-top:0.75rem;line-height:2">' + esc(lesson.intro) + "</p>";
+        html += '<div class="stack" style="margin-top:1.25rem">' + lesson.blocks.map(blockHTML).join("") + "</div>";
+        html += '<section class="points-box" style="margin-top:1.5rem" aria-label="この章の要点"><h3 class="font-display" style="font-size:1rem;font-weight:700;color:var(--accent)">要点3つ</h3><ol>' +
+          lesson.points.map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") + "</ol></section>";
+        html += '<section class="card-sm" style="margin-top:1rem" aria-label="具体例"><h3 class="font-display" style="font-size:1rem;font-weight:700">' + esc(lesson.example.title) + '</h3><p style="margin-top:0.25rem;line-height:2">' + esc(lesson.example.text) + "</p></section>";
+        html += '<button type="button" class="btn-primary" data-action="toggle-complete" aria-pressed="' + completed + '" style="margin-top:1.5rem;' +
+          (completed ? "background:var(--surface-2);color:var(--dim)" : "") + '">' + icon("check") + (completed ? "完了済み（タップで取り消し）" : "この章を完了にする") + "</button>";
+        html += '<nav style="display:flex;gap:0.5rem;margin-top:1rem" aria-label="前後の章">';
+        html += prev
+          ? '<button type="button" class="btn-ghost" style="flex:1" data-action="open-lesson" data-id="' + prev.id + '">' + icon("left") + " 第" + prev.no + "章</button>"
+          : '<span style="flex:1"></span>';
+        html += next
+          ? '<button type="button" class="btn-ghost" style="flex:1" data-action="open-lesson" data-id="' + next.id + '">第' + next.no + "章 " + icon("right") + "</button>"
+          : '<span style="flex:1"></span>';
+        html += "</nav></article>";
+        return html;
+      }
+
+      /* ============ ホーム ============ */
+      function homeHTML() {
+        var doneCount = LESSONS.filter(function (l) { return state.completedLessons[l.id]; }).length;
+        var nextLesson = null;
+        for (var i = 0; i < LESSONS.length; i++) if (!state.completedLessons[LESSONS[i].id]) { nextLesson = LESSONS[i]; break; }
+        var knownCount = FLASHCARDS.filter(function (c) { return state.knownCards[c.id]; }).length;
+        var checkedCount = CHECKLIST.filter(function (c) { return state.checklist[c.id]; }).length;
+        var r = 52, circ = 2 * Math.PI * r, pct = doneCount / LESSONS.length;
+
+        var html = '<section class="card" aria-label="学習の進み具合">';
+        html += '<div style="display:flex;align-items:center;gap:1rem">';
+        html += '<div class="ring-wrap" role="img" aria-label="レッスン ' + LESSONS.length + " 章中 " + doneCount + ' 章完了">' +
+          '<svg viewBox="0 0 132 132"><circle cx="66" cy="66" r="' + r + '" fill="none" stroke="var(--border)" stroke-width="12"/>' +
+          '<circle cx="66" cy="66" r="' + r + '" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="round" stroke-dasharray="' + circ + '" stroke-dashoffset="' + (circ * (1 - pct)) + '"/></svg>' +
+          '<div class="ring-center"><span class="font-display" style="font-size:1.875rem;font-weight:900">' + doneCount + '<span style="font-size:1.125rem;color:var(--dim)">/' + LESSONS.length + '</span></span>' +
+          '<span style="font-size:0.75rem;font-weight:700" class="muted">章 完了</span></div></div>';
+        html += '<div style="flex:1;min-width:0"><h2 class="font-display" style="font-size:1.25rem;font-weight:900;line-height:1.4">' +
+          (nextLesson ? "派遣の基本を、1章ずつ。" : "全章コンプリート！") + "</h2>";
+        html += '<dl style="margin:0.5rem 0 0;display:flex;flex-direction:column;gap:0.25rem">' +
+          '<div class="stat-row"><dt>クイズ最高点</dt><dd>' + (state.bestScore === null ? "まだ" : state.bestScore + " / " + QUIZ.length + " 問") + "</dd></div>" +
+          '<div class="stat-row"><dt>覚えた用語</dt><dd>' + knownCount + " / " + FLASHCARDS.length + " 語</dd></div>" +
+          '<div class="stat-row"><dt>商談前チェック</dt><dd>' + checkedCount + " / " + CHECKLIST.length + "</dd></div></dl></div></div>";
+        if (nextLesson) {
+          html += '<button type="button" class="btn-primary" data-action="open-lesson" data-id="' + nextLesson.id + '" style="margin-top:1rem">' +
+            icon("book") + " つづきから学ぶ：第" + nextLesson.no + "章 " + esc(nextLesson.title) + "</button>";
+        } else {
+          html += '<button type="button" class="btn-primary" data-action="tab" data-tab="quiz" style="margin-top:1rem">' + icon("trophy") + " クイズで総復習する</button>";
+        }
+        html += "</section>";
+
+        html += '<h3 class="font-display" style="margin:1.75rem 0 0.75rem;font-size:1.125rem;font-weight:700">全8章マップ</h3>';
+        html += '<ol class="stack-sm" style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column">';
+        LESSONS.forEach(function (l) {
+          var done = !!state.completedLessons[l.id];
+          html += '<li><button type="button" class="lesson-row" data-action="open-lesson" data-id="' + l.id + '" aria-label="第' + l.no + "章 " + esc(l.title) + (done ? "（完了済み）" : "") + 'を開く">' +
+            '<span class="lesson-num' + (done ? " done" : "") + '">' + (done ? ICONS.check : l.no) + "</span>" +
+            '<span style="flex:1;min-width:0"><span style="display:block;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(l.title) + "</span>" +
+            '<span style="display:block;font-size:0.875rem" class="muted">約' + l.minutes + "分 ・ 要点3つ＋具体例</span></span>" +
+            '<span class="muted">' + ICONS.right + "</span></button></li>";
+        });
+        html += "</ol>";
+        html += '<p style="margin-top:1.5rem;text-align:center;font-size:0.875rem" class="muted">内容は厚生労働省の派遣制度資料をもとに、初心者向けに言い換えたものです。' +
+          '<a href="' + MHLW_URL + '" target="_blank" rel="noreferrer" style="font-weight:700;margin-left:0.25rem">厚労省の資料を見る ' + icon("ext") + "</a></p>";
+        return html;
+      }
+
+      /* ============ フラッシュカード ============ */
+      function visibleCardIdxs() {
+        var idxs = state.cardOrder.filter(function (i) {
+          return !state.cardOnlyUnknown || !state.knownCards[FLASHCARDS[i].id];
+        });
+        return idxs.length > 0 ? idxs : state.cardOrder;
+      }
+      function cardsHTML() {
+        var visible = visibleCardIdxs();
+        var pos = Math.min(state.cardPos, visible.length - 1);
+        var card = FLASHCARDS[visible[pos]];
+        var known = !!state.knownCards[card.id];
+        var knownCount = FLASHCARDS.filter(function (c) { return state.knownCards[c.id]; }).length;
+
+        var html = '<div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;margin-bottom:0.75rem;flex-wrap:wrap">';
+        html += '<p style="font-size:0.875rem;font-weight:700" class="muted">' + (pos + 1) + " / " + visible.length + " 枚 ・ 覚えた " + knownCount + " 語</p>";
+        html += '<div style="display:flex;gap:0.5rem">' +
+          '<button type="button" class="pill" data-action="card-filter" aria-pressed="' + state.cardOnlyUnknown + '" style="' +
+          (state.cardOnlyUnknown ? "background:var(--accent);color:var(--accent-ink)" : "background:var(--surface);color:var(--dim)") + '">未習得だけ</button>' +
+          '<button type="button" class="pill" data-action="card-shuffle" aria-label="カードをシャッフル" style="background:var(--surface);color:var(--dim)">' + icon("shuffle") + " 混ぜる</button></div></div>";
+
+        html += '<div class="flip-scene"><button type="button" data-action="card-flip" aria-label="' +
+          (state.cardFlipped ? "「" + esc(card.term) + "」の意味を表示中。タップで用語に戻る" : "用語「" + esc(card.term) + "」。タップで意味を表示") +
+          '" style="display:block;width:100%;text-align:left;padding:0;min-height:0">' +
+          '<div class="flip-inner' + (state.cardFlipped ? " flipped" : "") + '">' +
+          '<div class="flip-face flip-front">' +
+          '<span style="font-size:0.875rem;font-weight:700;color:var(--accent)">' + esc(card.reading) + "</span>" +
+          '<span class="font-display" style="margin-top:0.5rem;font-size:1.875rem;font-weight:900;line-height:1.4">' + esc(card.term) + "</span>" +
+          '<span style="margin-top:1.5rem;font-size:0.875rem" class="muted">タップで意味を見る</span>' +
+          (known ? '<span class="pill" style="margin-top:0.75rem;background:var(--accent-soft);color:var(--accent);font-size:0.75rem">' + icon("check") + " 覚えた</span>" : "") +
+          "</div>" +
+          '<div class="flip-face flip-back">' +
+          '<span class="font-display" style="font-size:1.125rem;font-weight:700;color:var(--accent)">' + esc(card.term) + "</span>" +
+          '<p style="margin-top:0.5rem;line-height:1.75">' + esc(card.def) + "</p>" +
+          '<p style="margin-top:0.75rem;background:var(--surface);border-radius:0.75rem;padding:0.75rem;font-size:0.875rem;line-height:1.6"><strong>例：</strong>' + esc(card.example) + "</p>" +
+          "</div></div></button></div>";
+
+        html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;margin-top:1rem">' +
+          '<button type="button" class="btn-ghost font-display" data-action="card-known" data-known="0" aria-pressed="' + !known + '" style="font-size:1rem;min-height:3.25rem;' +
+          (!known ? "background:var(--amber-soft);color:var(--amber)" : "") + '">' + icon("redo") + " まだ覚えてない</button>" +
+          '<button type="button" class="btn-ghost font-display" data-action="card-known" data-known="1" aria-pressed="' + known + '" style="font-size:1rem;min-height:3.25rem;' +
+          (known ? "background:var(--accent);color:var(--accent-ink)" : "") + '">' + icon("check") + " 覚えた！</button></div>";
+
+        html += '<div style="display:flex;gap:0.5rem;margin-top:0.75rem">' +
+          '<button type="button" class="btn-ghost" style="flex:1" data-action="card-move" data-delta="-1" aria-label="前のカード">' + icon("left") + " 前へ</button>" +
+          '<button type="button" class="btn-ghost" style="flex:1" data-action="card-move" data-delta="1" aria-label="次のカード">次へ ' + icon("right") + "</button></div>";
+        return html;
+      }
+
+      /* ============ クイズ ============ */
+      function quizScore() { return state.quizAnswers.filter(Boolean).length; }
+      function quizHTML() {
+        if (state.quizPhase === "intro") {
+          var html = '<div class="card" style="text-align:center">';
+          html += '<span style="color:var(--accent);display:inline-block;width:40px;height:40px">' + ICONS.help + "</span>";
+          html += '<h2 class="font-display" style="margin-top:0.75rem;font-size:1.25rem;font-weight:900">4択クイズ 全' + QUIZ.length + "問</h2>";
+          html += '<p style="margin-top:0.5rem;line-height:1.75" class="muted">1問ごとに解説が出ます。最高点はホームに表示されます（このページを開いている間の記録です）。</p>';
+          if (state.bestScore !== null) {
+            html += '<p class="pill" style="margin-top:0.75rem;background:var(--amber-soft);color:var(--amber)">' + icon("trophy") + " これまでの最高：" + state.bestScore + " / " + QUIZ.length + " 問</p>";
+          }
+          html += '<button type="button" class="btn-primary" data-action="quiz-start" style="margin-top:1.25rem">クイズをはじめる</button>';
+          if (state.attempts.length > 0) {
+            html += '<div style="margin-top:1.25rem;text-align:left"><h3 style="font-size:0.875rem;font-weight:700" class="muted">これまでの結果</h3><ul class="stack-sm" style="list-style:none;margin:0.5rem 0 0;padding:0;display:flex;flex-direction:column;font-size:0.875rem">';
+            state.attempts.slice(0, 5).forEach(function (a) {
+              html += '<li style="display:flex;justify-content:space-between;background:var(--surface-2);border-radius:0.5rem;padding:0.5rem 0.75rem"><span>' + a.date + '</span><strong>' + a.score + " / " + a.total + " 問正解</strong></li>";
+            });
+            html += "</ul></div>";
+          }
+          html += "</div>";
+          return html;
+        }
+        if (state.quizPhase === "done") {
+          var score = quizScore();
+          var pct = Math.round((score / QUIZ.length) * 100);
+          var msg = pct === 100 ? "全問正解！商談に出られるレベルです。"
+            : pct >= 70 ? "よくできました。間違えた章を読み返すと完璧です。"
+            : "おつかれさま。レッスンを読み返してから、もう一度挑戦しましょう。";
+          return '<div class="card" style="text-align:center">' +
+            '<span style="color:var(--amber);display:inline-block;width:44px;height:44px">' + ICONS.trophy + "</span>" +
+            '<h2 class="font-display" style="margin-top:0.75rem;font-size:1.5rem;font-weight:900">' + score + " / " + QUIZ.length + " 問正解</h2>" +
+            '<p style="margin-top:0.5rem;line-height:1.75" class="muted">' + msg + "</p>" +
+            '<button type="button" class="btn-primary" data-action="quiz-start" style="margin-top:1.25rem">' + icon("redo") + " もう一度挑戦</button></div>";
+        }
+        var q = QUIZ[state.quizIdx];
+        var picked = state.quizPicked;
+        var isLast = state.quizIdx === QUIZ.length - 1;
+        var correct = picked !== null && picked === q.answer;
+        var html = '<div style="display:flex;align-items:center;justify-content:space-between;font-size:0.875rem;font-weight:700;margin-bottom:0.75rem" class="muted">' +
+          "<span>" + (state.quizIdx + 1) + " / " + QUIZ.length + " 問目</span><span>" + esc(q.chapter) + "</span></div>";
+        html += '<div class="quiz-bar" aria-hidden="true"><div style="width:' + (((state.quizIdx + 1) / QUIZ.length) * 100) + '%"></div></div>';
+        html += '<h2 class="font-display" style="margin-top:1rem;font-size:1.25rem;font-weight:700;line-height:1.65">' + esc(q.question) + "</h2>";
+        html += '<div class="stack-sm" style="margin-top:1rem;display:flex;flex-direction:column" role="group" aria-label="選択肢">';
+        q.choices.forEach(function (choice, ci) {
+          var cls = "choice-btn";
+          var mark = "";
+          if (picked !== null && ci === q.answer) { cls += " correct"; mark = '<span style="color:var(--accent)">' + ICONS.check + "</span>"; }
+          else if (picked !== null && ci === picked) { cls += " wrong"; mark = '<span style="color:var(--danger)">' + ICONS.x + "</span>"; }
+          html += '<button type="button" class="' + cls + '" data-action="quiz-pick" data-idx="' + ci + '"' +
+            (picked !== null ? " disabled" : "") + ' aria-label="選択肢' + (ci + 1) + "：" + esc(choice) + '">' +
+            '<span style="flex:1">' + esc(choice) + "</span>" + mark + "</button>";
+        });
+        html += "</div>";
+        if (picked !== null) {
+          html += '<div style="margin-top:1rem;border-radius:1rem;padding:1rem;background:' + (correct ? "var(--accent-soft)" : "var(--danger-soft)") + '" role="status">' +
+            '<p class="font-display" style="font-weight:700;color:' + (correct ? "var(--accent)" : "var(--danger)") + '">' + (correct ? "正解！" : "残念…") + "</p>" +
+            '<p style="margin-top:0.25rem;line-height:1.75">' + esc(q.explanation) + "</p>" +
+            '<button type="button" class="btn-primary" data-action="quiz-next" style="margin-top:0.75rem;min-height:3rem;font-size:1rem">' + (isLast ? "結果を見る" : "次の問題へ") + " " + icon("right") + "</button></div>";
+        }
+        return html;
+      }
+
+      /* ============ チェックリスト ============ */
+      function checklistHTML() {
+        var doneCount = CHECKLIST.filter(function (c) { return state.checklist[c.id]; }).length;
+        var html = '<div class="card">';
+        html += '<h2 class="font-display" style="display:flex;align-items:center;gap:0.5rem;font-size:1.125rem;font-weight:700"><span style="color:var(--accent)">' + ICONS.clip + '</span> 商談前チェックリスト</h2>';
+        html += '<p style="margin-top:0.25rem;font-size:0.875rem;line-height:1.6" class="muted">初めての携帯ショップ訪問の前に、上から順に確認しましょう。チェックはこのページを開いている間だけ保持されます。</p>';
+        html += '<div class="quiz-bar" style="margin-top:0.75rem" aria-hidden="true"><div style="width:' + ((doneCount / CHECKLIST.length) * 100) + '%"></div></div>';
+        html += '<p style="margin-top:0.25rem;text-align:right;font-size:0.875rem;font-weight:700" class="muted">' + doneCount + " / " + CHECKLIST.length + "</p></div>";
+        html += '<ul class="stack-sm" style="list-style:none;margin:0.75rem 0 0;padding:0;display:flex;flex-direction:column">';
+        CHECKLIST.forEach(function (item) {
+          var checked = !!state.checklist[item.id];
+          html += '<li><button type="button" class="check-row' + (checked ? " checked" : "") + '" data-action="check-toggle" data-id="' + item.id + '" aria-pressed="' + checked + '" aria-label="' + esc(item.label) + '">' +
+            '<span class="check-box">' + ICONS.check + "</span>" +
+            '<span><span class="check-label" style="display:block;line-height:1.75;font-weight:500">' + esc(item.label) + "</span>" +
+            '<span style="display:block;font-size:0.875rem;line-height:1.6" class="muted">' + esc(item.hint) + "</span></span></button></li>";
+        });
+        html += "</ul>";
+        if (doneCount === CHECKLIST.length) {
+          html += '<p class="font-display" role="status" style="margin-top:1rem;border-radius:1rem;padding:1rem;text-align:center;font-weight:700;background:var(--accent-soft);color:var(--accent)">準備完了。自信を持って商談へ！</p>';
+        }
+        return html;
+      }
+
+      /* ============ イベント ============ */
+      function bindEvents() {
+        var els = app.querySelectorAll("[data-action]");
+        for (var i = 0; i < els.length; i++) els[i].addEventListener("click", onAction);
+        var navBtns = nav.querySelectorAll("[data-action]");
+        for (var j = 0; j < navBtns.length; j++) navBtns[j].addEventListener("click", onAction);
+      }
+
+      function onAction(e) {
+        var el = e.currentTarget;
+        var action = el.getAttribute("data-action");
+        if (action === "tab") {
+          state.tab = el.getAttribute("data-tab");
+          state.lessonId = null;
+          render(); scrollToTop();
+        } else if (action === "open-lesson") {
+          state.lessonId = el.getAttribute("data-id");
+          render(); scrollToTop();
+        } else if (action === "back") {
+          state.lessonId = null;
+          render(); scrollToTop();
+        } else if (action === "toggle-complete") {
+          var id = state.lessonId;
+          if (state.completedLessons[id]) delete state.completedLessons[id];
+          else state.completedLessons[id] = true;
+          render();
+        } else if (action === "card-flip") {
+          state.cardFlipped = !state.cardFlipped;
+          render();
+        } else if (action === "card-filter") {
+          state.cardOnlyUnknown = !state.cardOnlyUnknown;
+          state.cardPos = 0; state.cardFlipped = false;
+          render();
+        } else if (action === "card-shuffle") {
+          var arr = FLASHCARDS.map(function (_, i) { return i; });
+          for (var i = arr.length - 1; i > 0; i--) {
+            var j = Math.floor(Math.random() * (i + 1));
+            var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+          }
+          state.cardOrder = arr; state.cardPos = 0; state.cardFlipped = false;
+          render();
+        } else if (action === "card-known") {
+          var visible = visibleCardIdxs();
+          var pos = Math.min(state.cardPos, visible.length - 1);
+          var card = FLASHCARDS[visible[pos]];
+          if (el.getAttribute("data-known") === "1") state.knownCards[card.id] = true;
+          else delete state.knownCards[card.id];
+          render();
+        } else if (action === "card-move") {
+          var vis = visibleCardIdxs();
+          var delta = parseInt(el.getAttribute("data-delta"), 10);
+          var cur = Math.min(state.cardPos, vis.length - 1);
+          state.cardPos = (cur + delta + vis.length) % vis.length;
+          state.cardFlipped = false;
+          render();
+        } else if (action === "quiz-start") {
+          state.quizPhase = "playing"; state.quizIdx = 0; state.quizPicked = null; state.quizAnswers = [];
+          render(); scrollToTop();
+        } else if (action === "quiz-pick") {
+          if (state.quizPicked !== null) return;
+          state.quizPicked = parseInt(el.getAttribute("data-idx"), 10);
+          render();
+        } else if (action === "quiz-next") {
+          var q = QUIZ[state.quizIdx];
+          state.quizAnswers = state.quizAnswers.concat([state.quizPicked === q.answer]);
+          state.quizPicked = null;
+          if (state.quizIdx === QUIZ.length - 1) {
+            state.quizPhase = "done";
+            var score = quizScore();
+            if (state.bestScore === null || score > state.bestScore) state.bestScore = score;
+            var now = new Date();
+            state.attempts = [{ date: (now.getMonth() + 1) + "月" + now.getDate() + "日", score: score, total: QUIZ.length }].concat(state.attempts);
+          } else {
+            state.quizIdx += 1;
+          }
+          render(); scrollToTop();
+        } else if (action === "check-toggle") {
+          var cid = el.getAttribute("data-id");
+          if (state.checklist[cid]) delete state.checklist[cid];
+          else state.checklist[cid] = true;
+          render();
+        }
+      }
+
+      render();
+    </script>
+  </body>
+</html>
